@@ -561,6 +561,308 @@
     @keyframes unfold{from{opacity:0}}
     .menu-curve.draw .now{animation:none;}
   }
+
+  /* ---- 社群日、生日月、海洋圖鑑 ---- */
+  .cm-tag{margin:0 auto 0 8px; background:var(--accent-dim); color:#B8530A; border-radius:99px; padding:3px 9px; font-size:11.5px; font-weight:800; white-space:nowrap;}
+  .cal-cell .cm-shell{position:absolute; right:2px; bottom:2px; width:11px; height:11px; z-index:1;}
+  .cal-cell .cm-shell svg, .cm-legend svg{display:block; width:100%; height:100%;}
+  .cm-legend{display:flex; align-items:center; justify-content:flex-end; gap:4px; font-size:11.5px; color:var(--text-dim); margin-top:2px;}
+  .cm-legend i{width:12px; height:12px;}
+  .field select{width:100%; padding:12px 13px; border-radius:10px; background:var(--surface); border:1.5px solid var(--border); color:var(--text); font-size:14px; font-family:inherit;}
+  .field select:disabled{color:var(--text-dim); background:var(--surface-2);}
+  .sale-tag{display:block; margin:-2px 0 8px; font-size:12.5px; font-weight:800; color:#B8530A;}
+  .sale-tag[hidden]{display:none;}
+  .price s{opacity:.55; margin-right:2px;}
+
+  .sea .visitor{position:absolute; left:100%; top:max(128px, 24%); width:136px; z-index:3; display:flex; flex-direction:column; align-items:center; opacity:0; pointer-events:none;}
+  .sea .visitor.go{animation:visit 11s linear forwards;}
+  .visitor-art{width:132px; height:132px; filter:drop-shadow(0 0 10px rgba(255,255,255,.8)) drop-shadow(0 4px 8px rgba(8,52,84,.4)); animation:bob 1.6s ease-in-out infinite alternate;}
+  .visitor-art svg{display:block; width:100%; height:100%;}
+  .visitor-name{margin-top:-20px; position:relative; white-space:nowrap; background:rgba(255,255,255,.95); color:var(--text); border-radius:99px; padding:5px 13px; font-size:15px; font-weight:800; box-shadow:0 3px 10px rgba(8,52,84,.25);}
+  .visitor-name em{font-style:normal; background:var(--accent); color:#2E1400; border-radius:99px; padding:1px 7px; margin-right:6px; font-size:12px;}
+  @keyframes visit{0%{left:100%; opacity:0}5%{opacity:1}22%{left:58%}74%{left:38%}95%{opacity:1}100%{left:-30%; opacity:0}}
+
+  .met-row{align-items:center;}
+  .met-row b{display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px;}
+  .met{display:inline-flex; flex-direction:column; align-items:center; min-width:42px;}
+  .met svg{width:40px; height:40px;}
+  .met em{font-style:normal; font-size:11px; font-weight:600; color:var(--text-dim); white-space:nowrap;}
+
+  .dex-grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; margin-top:10px;}
+  .dex-grid button{display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 2px 5px; border-radius:12px; background:var(--surface-2); color:var(--text-dim);}
+  .dex-grid button svg{width:100%; max-width:54px; aspect-ratio:1;}
+  .dex-grid button small{font-size:11.5px; font-weight:600; white-space:nowrap;}
+  .dex-grid button.got small{color:var(--text);}
+  .dex-grid button.unknown svg{filter:brightness(0) opacity(.13);}
+  .dex-grid button.open{outline:2px solid var(--accent); background:var(--accent-dim);}
+  .dex-info{display:flex; align-items:center; gap:12px; margin-top:10px; padding:10px 14px; border-radius:12px; background:var(--surface-2); animation:unfold .22s var(--ease-out);}
+  .dex-info:empty{display:none;}
+  .dex-big{width:86px; height:86px; flex:none;}
+  .dex-big svg{display:block; width:100%; height:100%;}
+  .dex-info b{display:block; font-size:16px;}
+  .dex-info small{display:block; font-size:12.5px; color:var(--text-dim);}
+
+  /* ---- v12: community days must be hard to miss ---- */
+  .cm-legend{display:inline-flex; background:#FFEDB5; color:#8A5200; border-radius:99px; padding:3px 10px; margin-top:4px; font-size:12.5px; font-weight:800;}
+  .cal-cell.cm{box-shadow:0 0 0 1.5px #E9CF93;}
+  .cal-cell .cm-shell{right:-4px; top:-5px; bottom:auto; width:16px; height:16px;}
+  .cal-cell.cm.soon{z-index:1; animation:cmGlow 1.1s ease-in-out infinite alternate;}
+  .cal-cell.cm.soon:not(.has1):not(.has2):not(.has3):not(.has4){background:#FFE9A6; color:#7A4600; font-weight:800;}
+  @keyframes cmGlow{from{box-shadow:0 0 0 2px #FFC83D, 0 0 5px 1px rgba(255,176,20,.45);} to{box-shadow:0 0 0 3px #FF9F0A, 0 0 16px 7px rgba(255,176,20,.8);}}
+
+  .cm-pop{position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:28px; background:rgba(8,40,66,.62); animation:bdIn .25s;}
+  .cm-pop-card{width:100%; max-width:320px; text-align:center; background:linear-gradient(180deg,#FFF2C6,#FFFFFF 66%); border-radius:24px; padding:16px 20px 20px; box-shadow:0 0 0 4px #FFC23D, 0 0 44px 12px rgba(255,190,50,.6); animation:cmPop .45s cubic-bezier(.2,1.35,.4,1);}
+  @keyframes cmPop{from{transform:scale(.6); opacity:0;}}
+  .cm-pop-art{display:flex; justify-content:center; gap:8px;}
+  .cm-pop-art svg{width:112px; height:112px; animation:bob 1.6s ease-in-out infinite alternate; filter:drop-shadow(0 0 10px rgba(255,196,70,.75));}
+  .cm-pop h3{font-size:25px; margin:6px 0 6px;}
+  .cm-pop p{margin:0; font-size:17px; font-weight:700;}
+  .cm-pop p b{color:#C2621F; font-size:21px;}
+  .cm-pop small{display:block; margin-top:6px; font-size:13px; color:var(--text-dim);}
+  .cm-pop button{width:100%; margin-top:14px; padding:15px; border-radius:14px; background:var(--accent); color:#2E1400; font-size:17px; font-weight:800;}
+
+  html.big .status-pill{font-size:14.5px;}
+  html.big .stat-tile .l{font-size:12.5px;}
+  html.big .seg-btn{font-size:15px;}
+  html.big .month-summary .sub{font-size:15px;}
+  html.big .cal-dow{font-size:13px;}
+  html.big .cal-cell{font-size:13px;}
+  html.big .history-row .d{font-size:15px;}
+  html.big .empty-note{font-size:15px;}
+  html.big .connect-banner-text .d{font-size:13.5px;}
+  html.big .btn-primary.sm{font-size:15.5px;}
+  html.big .warn-box{font-size:14.5px;}
+  html.big .program-item .info .d{font-size:14px;}
+  html.big .type-tag{font-size:12.5px;}
+  html.big .len{font-size:13.5px;}
+  html.big .live-mode-label{font-size:14.5px;}
+  html.big .live-hero .label{font-size:14.5px;}
+  html.big .free-goal-note{font-size:14.5px;}
+  html.big .profile-chart .ptitle{font-size:13.5px;}
+  html.big .profile-legend span{font-size:13.5px;}
+  html.big .segment-bar .row1{font-size:15px;}
+  html.big .segment-bar .row2{font-size:13.5px;}
+  html.big .stepper .l{font-size:13px;}
+  html.big .done-btn{font-size:15.5px;}
+  html.big nav.bottom button{font-size:13px;}
+  html.big .field label{font-size:14.5px;}
+  html.big .field-note{font-size:13.5px;}
+  html.big .link-btn{font-size:15px;}
+  html.big .sea .tag small{font-size:12.5px;}
+  html.big .sea .tag b{font-size:15.5px;}
+  html.big .wake-live{font-size:14px;}
+  html.big .sea .free-box .free-goal-note{font-size:15px;}
+  html.big .count small{font-size:15px;}
+  html.big .game-panel .num .l{font-size:13.5px;}
+  html.big .game-panel .num .v .unit{font-size:15px;}
+  html.big .game-panel .num .val{font-size:13.5px;}
+  html.big .game-panel .num .val::before{font-size:12px;}
+  html.big .game-panel .mini{font-size:14px;}
+  html.big .result-head .why{font-size:13.5px;}
+  html.big .result-lines{font-size:15.5px;}
+  html.big .result-lines small{font-size:13.5px;}
+  html.big .home-game{font-size:15px;}
+  html.big .home-game small{font-size:14px;}
+  html.big .chest-line span{font-size:15px;}
+  html.big .chest-foot{font-size:14px;}
+  html.big .chest-note{font-size:13px;}
+  html.big .node .lb{font-size:13.5px;}
+  html.big .node .lb b{font-size:15px;}
+  html.big .me>span{font-size:13px;}
+  html.big .mid span{font-size:12px;}
+  html.big .shop button{font-size:14px;}
+  html.big .shop .price{font-size:13px;}
+  html.big .reward-row{font-size:15.5px;}
+  html.big .reward-row small{font-size:13.5px;}
+  html.big .reward-row button{font-size:14.5px;}
+  html.big .medal b{font-size:15px;}
+  html.big .medal small{font-size:13px;}
+  html.big .badge-card{font-size:13px;}
+  html.big .badge-card b{font-size:14.5px;}
+  html.big .house-stats .sub{font-size:14.5px;}
+  html.big .shop-head small{font-size:14px;}
+  html.big .coach-card .coach-head h2{font-size:14.5px;}
+  html.big .coach-head button{font-size:14px;}
+  html.big .coach-main small{font-size:14px;}
+  html.big .coach-chip{font-size:14.5px;}
+  html.big .wave-again{font-size:15.5px;}
+  html.big .mine-tag{font-size:12px;}
+  html.big .adjust .chg{font-size:15.5px;}
+  html.big .adjust .chg small{font-size:13.5px;}
+  html.big .adjust .ask{font-size:15px;}
+  html.big .ask-row button{font-size:15px;}
+  html.big .feel-next{font-size:15.5px;}
+  html.big .feel-next small{font-size:13.5px;}
+  html.big .cm-tag{font-size:13.5px;}
+  html.big .cm-legend{font-size:13.5px;}
+  html.big .sale-tag{font-size:14.5px;}
+  html.big .visitor-name em{font-size:14px;}
+  html.big .met em{font-size:13px;}
+  html.big .dex-grid button small{font-size:13.5px;}
+  html.big .dex-info small{font-size:14.5px;}
+  html.big .cm-legend{font-size:14.5px;}
+  html.big .cm-pop small{font-size:15px;}
+
+  /* ---- v12: 大字 — small print grows, grey darkens, and the walking screen gives the buttons more room (the sea shrinks) ---- */
+  html.big{--text-dim:#655A4F; --text-faint:#857969;}
+  html.big .sea{min-height:230px;}
+  html.big .sea .level-map{top:calc(env(safe-area-inset-top, 0px) + 62px);}
+  html.big .sea .visitor{top:max(124px, 22%);}
+  html.big .visitor-art{width:116px; height:116px;}
+  html.big .game-panel{padding-top:10px;}
+  html.big .game-panel .num{padding:6px 8px 9px;}
+  html.big .game-panel .num .row{flex-wrap:wrap; gap:0 8px; margin-top:0;}
+  html.big .game-panel .num .row .val{order:-1; width:100%; margin-bottom:5px;}
+  html.big .game-panel .num .row button{flex:1; width:auto; height:66px; border-radius:15px; font-size:38px; line-height:1; background:#EDE3D3;}
+  html.big .game-panel .num .row button:active{background:var(--border);}
+  html.big .game-panel .mini{margin:9px 0;}
+  html.big .game-panel .mini b{font-size:18px;}
+  html.big .game-panel .control-row button{padding:21px 6px; font-size:20px;}
+  html.big .cta-start, html.big .coach-card .cta-start{padding:18px; font-size:19px;}
+  html.big .coach-card .coach-head button{padding:10px 16px;}
+  html.big .seg-btn{padding:13px 0;}
+  html.big nav.bottom button{padding:8px 0;}
+  html.big nav.bottom button .ic svg{width:23px; height:23px;}
+  html.big .chest-row button{padding:14px 18px; font-size:17px;}
+  html.big .alert-btn{padding:18px 10px !important; font-size:19px !important;}
+  html.big .alert-msg{font-size:18px !important;}
+  @media (min-height:700px){ html.big .game-panel .num .v{font-size:44px;} html.big .game-panel .num .row button{height:78px; font-size:42px;} html.big .game-panel .control-row button{padding:25px 6px;} }
+  @media (max-height:640px){ html.big .sea .squid{width:88px; height:88px; top:55%;} html.big .game-panel .num .row button{height:58px;} html.big .game-panel .control-row button{padding:17px 6px;} }
+
+  /* ---- v13: the companion ---- */
+  .pet{position:absolute; width:62px; height:62px; z-index:3; pointer-events:none; transition:left 1.2s ease-out, top 1.2s ease-out;}
+  .pet:empty{display:none;}
+  .pet-bob{width:100%; height:100%; animation:petbob 1.7s ease-in-out infinite alternate;}
+  .pet-bob svg{width:100%; height:100%; transform:scaleX(-1); filter:drop-shadow(0 0 8px rgba(255,255,255,.8)) drop-shadow(0 3px 6px rgba(8,52,84,.35));}
+  @keyframes petbob{from{transform:translate(-4px,7px) rotate(-6deg);} to{transform:translate(6px,-7px) rotate(7deg);}}
+  .sea .pet{left:calc(38% - 118px); top:calc(58% - 16px);}
+  .sea.shark .pet{left:calc(70% + 50px); top:calc(58% - 48px);}
+  @media (max-height:640px){ .sea .pet{top:calc(55% - 28px);} .sea.shark .pet{top:calc(55% - 20px);} }
+  .house-stage .pet{left:calc(50% - 140px); top:calc(54% - 8px); width:74px; height:74px;}
+
+  .dex-grid button{position:relative;}
+  .dex-grid button.with-me{box-shadow:0 0 0 2px var(--teal);}
+  .dex-grid button.with-me::after{content:'跟班'; position:absolute; top:-7px; right:-5px; background:var(--teal); color:#fff; border-radius:99px; padding:1px 6px; font-size:10px; font-weight:800; line-height:1.5;}
+  .dex-info > div:last-child{min-width:0; flex:1;}
+  .pet-btn{margin-top:8px; padding:9px 16px; border-radius:99px; background:var(--accent); color:#2E1400; font-weight:800; font-size:14px;}
+  .pet-btn.off{background:var(--surface); color:var(--text-dim); box-shadow:var(--shadow-sm);}
+
+  .cm-pop-art img{width:150px; height:150px; animation:bob 1.6s ease-in-out infinite alternate; filter:drop-shadow(0 0 16px rgba(255,170,230,.85));}
+  .cm-pop button.later{margin-top:8px; padding:11px; background:var(--surface-2); color:var(--text-dim); font-size:14px;}
+
+  /* ---- v13: the shell rules card ---- */
+  .help-card{width:100%; max-width:330px; max-height:100%; overflow-y:auto; background:#fff; border-radius:22px; padding:16px 16px 18px; text-align:left; box-shadow:0 10px 30px rgba(0,0,0,.25); animation:cmPop .35s cubic-bezier(.2,1.2,.4,1);}
+  .help-card h3{font-size:20px; text-align:center; margin-bottom:6px;}
+  .help-card ul{list-style:none; margin:0; padding:0;}
+  .help-card li{display:flex; align-items:center; gap:11px; padding:7px 0; border-bottom:1px solid var(--border);}
+  .help-card li i{flex:none; width:34px; height:34px; display:grid; place-items:center;}
+  .help-card li i > svg, .help-card li i .stk{width:34px; height:34px;}
+  .help-card li span{flex:1; min-width:0; font-size:14.5px; font-weight:700; line-height:1.35;}
+  .help-card li small{display:block; font-size:11.5px; font-weight:500; color:var(--text-dim);}
+  .help-card li b{flex:none; font-size:19px; color:#C2621F; font-variant-numeric:tabular-nums;}
+  .help-money{display:flex; align-items:center; gap:10px; margin-top:10px; background:#FFF0BE; border-radius:14px; padding:10px 12px;}
+  .help-money i{flex:none; width:44px; height:44px;}
+  .help-money i svg{width:100%; height:100%;}
+  .help-money b{display:block; font-size:15.5px;}
+  .help-money small{display:block; font-size:11.5px; color:#7A5A1E;}
+  .help-card p{margin:10px 0 2px; font-size:14px; font-weight:700; text-align:center;}
+  .help-card .help-foot{display:block; font-size:11.5px; color:var(--text-dim); text-align:center;}
+  .help-card .help-ok{position:sticky; bottom:0; width:100%; margin-top:12px; padding:13px; border-radius:13px; background:var(--accent); color:#2E1400; font-size:16px; font-weight:800;}
+  @media (max-height:640px){
+    #shellHelp{padding:14px 22px;}
+    .help-card{padding:10px 14px 12px;}
+    .help-card h3{font-size:18px; margin-bottom:2px;}
+    .help-card li{padding:4px 0;}
+    .help-card li i, .help-card li i > svg, .help-card li i .stk{width:28px; height:28px;}
+    .help-money{margin-top:6px; padding:6px 10px;}
+    .help-card p{margin:6px 0 0;}
+    .help-card .help-ok{margin-top:8px; padding:10px;}
+  }
+  .help-link{display:block; margin:8px 0 0; font-size:13px; font-weight:700;}
+  .house-stats .help-link{display:inline; margin:0 0 0 8px; font-size:12.5px;}
+  html.big .dex-grid button.with-me::after{font-size:12px;}
+  html.big .help-card li small{font-size:13.5px;}
+  html.big .help-money small{font-size:13.5px;}
+  html.big .help-card .help-foot{font-size:13.5px;}
+  html.big .help-link{font-size:15px;}
+  html.big .house-stats .help-link{font-size:14.5px;}
+
+  /* ---- v14: the half-hour bonus ---- */
+  .long-tag{display:inline-flex; align-items:center; gap:2px; margin-left:6px; font-size:11px; font-weight:800; line-height:1.5; color:#B8530A; background:var(--accent-dim); border-radius:99px; padding:1px 7px 1px 4px; vertical-align:1px; white-space:nowrap;}
+  .long-tag svg{width:13px; height:13px;}
+  html.big .long-tag{font-size:13px;}
+  @media (max-height:640px){
+    .help-card li{padding:3px 0;}
+    .help-card li span{line-height:1.25;}
+    .help-card .help-foot{display:none;}
+  }
+
+  /* ---- v15: this month's outfit and the collection book ---- */
+  .lim-hero{display:flex; gap:14px; align-items:center; margin:8px 0 12px;}
+  .lim-stage{flex:0 0 118px; height:124px; border-radius:16px; display:grid; place-items:center; background:linear-gradient(180deg,#59B8D6,#17608A);}
+  .lim-stage .squid-pic{width:98px; height:98px;}
+  .lim-info{flex:1; min-width:0;}
+  .lim-info b{display:block; font-size:17px;}
+  .lim-info small{display:block; font-size:12px; color:var(--text-dim); margin:2px 0 8px;}
+  .lim-btn{width:100%; padding:11px 6px; border-radius:12px; background:var(--accent); color:#2E1400; font-size:14px; font-weight:800;}
+  .lim-btn s{opacity:.55; font-weight:600;}
+  .lim-btn.off{background:var(--surface-2); color:var(--text-dim);}
+  .lim-next{display:block; margin-top:8px; font-size:12px; color:var(--text-dim);}
+  .lim-next i{display:inline-grid; place-items:center; width:19px; height:19px; margin:0 2px; border-radius:50%; background:#EDE5D8; color:#A8957A; font-style:normal; font-weight:800; font-size:12px; vertical-align:-4px;}
+  .lim-book-head{display:flex; justify-content:space-between; align-items:baseline; gap:8px;}
+  .lim-book-head b{font-size:13px;}
+  .lim-book-head small{font-size:12px; font-weight:700; color:#C2621F;}
+  .lim-book{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; margin-top:7px;}
+  .lim-slot{display:flex; flex-direction:column; align-items:center; justify-content:flex-end; min-width:0; padding:3px 0 2px; border:2px solid transparent; border-radius:12px; background:var(--surface-2);}
+  .lim-slot .squid-pic{width:100%; max-width:42px; aspect-ratio:1;}
+  .lim-slot .mark{display:grid; place-items:center; width:100%; max-width:42px; aspect-ratio:1; font-size:19px; font-weight:800; color:#C4B49C;}
+  .lim-slot small{font-size:10px; line-height:1.5; color:var(--text-faint);}
+  .lim-slot.now{border:2px dashed #F79C7E;}
+  .lim-slot.got{background:linear-gradient(180deg,#59B8D6,#17608A) border-box;}
+  .lim-slot.got small{color:#fff;}
+  .lim-slot.worn{border:2px solid #FF9A3D; box-shadow:0 0 8px rgba(255,170,60,.8);}
+  .lim-gold{grid-column:1/-1; display:flex; align-items:center; gap:10px; padding:7px 12px; text-align:left; border:2px solid #FFE1A0; border-radius:14px; background:linear-gradient(90deg,#FFF3C9,#FFFDF5);}
+  .lim-gold .mark{display:grid; place-items:center; flex:none; width:38px; height:38px; border-radius:50%; background:#FFE7AC; color:#B8862A; font-size:19px; font-weight:800;}
+  .lim-gold .squid-pic{width:44px; height:44px;}
+  .lim-gold b{display:block; font-size:13px;}
+  .lim-gold small{display:block; font-size:11.5px; color:var(--text-dim);}
+  .lim-gold.worn{border-color:#FF9A3D;}
+  .lim-popart .squid-pic{display:block; width:150px; height:150px; margin:8px auto 4px; animation:bob 1.6s ease-in-out infinite alternate;}
+  html.big .lim-info b{font-size:19px;}
+  html.big .lim-info small, html.big .lim-next{font-size:14px;}
+  html.big .lim-btn{font-size:16px;}
+  html.big .lim-slot small{font-size:11.5px;}
+  html.big .lim-gold b{font-size:15px;}
+  html.big .lim-gold small{font-size:13px;}
+  html.big .help-card li{padding:5px 0;}
+  @media (max-height:640px){
+    .help-card li, html.big .help-card li{padding:1px 0;}
+    .help-card h3{margin-top:0;}
+  }
+
+  /* ---- v16: a second page on the shell card ---- */
+  #shellHelp{padding:14px 22px;}
+  .help-card .help-tabs{margin-bottom:4px; padding:3px;}
+  .help-card .help-tabs .seg-btn{width:auto; margin:0; padding:7px 0; border-radius:9px; background:none; color:var(--text-dim); font-size:13px; font-weight:600;}
+  .help-card .help-tabs .seg-btn.active{background:var(--surface); color:var(--text); box-shadow:var(--shadow-sm);}
+  html.big .help-card .help-tabs .seg-btn{font-size:15px;}
+  .help-card h3{display:none;}
+  .help-card .help-more li{padding:6px 0;}
+  .help-card .help-tips{margin-top:10px; padding:9px 13px; border-radius:14px; background:#FFF0BE; color:#7A5A1A; font-size:12px; line-height:1.65;}
+  .help-card .help-tips b{display:block; font-size:13.5px; color:#2B2118;}
+  html.big .help-card .help-more li{padding:4px 0;}
+  html.big .help-card .help-tips{font-size:13px;}
+  @media (max-height:640px){
+    .help-card .help-more li, html.big .help-card .help-more li{padding:0;}
+    .help-card .help-more li i, .help-card .help-more li i > svg{width:28px; height:28px;}
+    .help-card{padding:8px 14px 10px;}
+    .help-card .help-tabs{margin-bottom:2px;}
+    .help-card .help-tabs .seg-btn{padding:5px 0;}
+    .help-card .help-ok{margin-top:6px; padding:9px;}
+    .help-card .help-more li span{line-height:1.2;}
+    .help-card .help-more li small{line-height:1.3;}
+    .help-card .help-tips{margin-top:4px; padding:4px 10px; line-height:1.5;}
+  }
 </style>
 </head>
 <body>
@@ -587,7 +889,7 @@
           <div class="big" id="monthMinutes">0 分鐘</div>
           <div class="sub" id="monthCount">本月尚無紀錄</div>
         </div>
-        <div class="sub" id="monthLabel">—</div>
+        <div style="text-align:right;"><div class="sub" id="monthLabel">—</div><div class="cm-legend" id="cmLegend"></div></div>
       </div>
       <div class="cal-grid" id="calGrid"></div>
     </div>
@@ -653,6 +955,8 @@
         <div class="chest" aria-hidden="true"><svg viewBox="0 0 64 60"><g stroke="#E8935A" stroke-width="2.6" stroke-linejoin="round"><path d="M7 30C7 15 17 9 32 9s25 6 25 21Z" fill="url(#woodFill)"/><rect x="7" y="30" width="50" height="24" rx="7" fill="url(#woodFill)"/><rect x="5" y="26" width="54" height="9" rx="4.5" fill="url(#accGold)" stroke="#F0A83C"/><rect x="25" y="25" width="14" height="17" rx="5" fill="url(#accGold)" stroke="#F0A83C"/></g><circle cx="32" cy="32" r="2.6" fill="#B26A2E"/><path d="M32 33v4" stroke="#B26A2E" stroke-width="2.4" stroke-linecap="round"/><path d="M15 22q4-8 14-9M12 43v5" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".9"/><path d="M55 3l1.7 4.6 4.6 1.7-4.6 1.7L55 15.600l-1.700-4.600-4.600-1.700 4.600-1.700Z" fill="#FFF3C4"/></svg></div>
         <div class="fin" aria-hidden="true"><svg viewBox="0 0 220 130"><defs><linearGradient id="skG" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="112"><stop offset="0" stop-color="#62A8E9"/><stop offset=".55" stop-color="#93C6F4"/><stop offset="1" stop-color="#CDE8FD"/></linearGradient><linearGradient id="skP" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="126"><stop offset="0" stop-color="#97C8F4"/><stop offset=".18" stop-color="#9ECCF6"/><stop offset=".43" stop-color="#8EC3F3"/><stop offset="1" stop-color="#B7DCFB"/></linearGradient><linearGradient id="skM" gradientUnits="userSpaceOnUse" x1="172" y1="90" x2="200" y2="70"><stop offset="0" stop-color="#6B2440"/><stop offset="1" stop-color="#A84C68"/></linearGradient><radialGradient id="skHi"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".45" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="skSh"><stop offset="0" stop-color="#3876C2" stop-opacity=".6"/><stop offset="1" stop-color="#3876C2" stop-opacity="0"/></radialGradient><clipPath id="skJaw"><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500L147 96L165 86Z" ><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500L147 96L165 86Z;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500L147 96L165 86Z;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z"/></path></clipPath><clipPath id="skBody"><path d="M50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87C166 90 157 95.500 150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77Z"/></clipPath><clipPath id="skTail"><path d="M64 69C58 67 54 65 50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77L64 71Z"/></clipPath><clipPath id="skPec"><path d="M155 67L151 77C140 99 125 117 101 126C111 113 117 99 119 80L121 67Z"/></clipPath></defs><g stroke-linejoin="round" stroke-linecap="round"><g class="tail"><path d="M64 69C58 67 54 65 50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77L64 71Z" fill="url(#skG)"/><g clip-path="url(#skTail)" fill="none" stroke="#fff"><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="14" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="13" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="12" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="11" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="10" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="9" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="8" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="7" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="6" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="5" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="4" opacity="0.028"/></g><ellipse cx="25" cy="40" rx="4" ry="15" transform="rotate(-34 25 40)" fill="url(#skHi)" opacity="0.7"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" fill="none" stroke="#72B0E7" stroke-width="3.200"/></g><g class="jaw"><path d="M171 87L184 69L204 68C199 75 196 83 196 92C188 89 179 87 171 87Z" fill="url(#skM)"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87L184 69L204 68C199 76 196.500 85 196.500 95C188 90.500 179 87.500 171 87Z;M171 87L184 69L204 68C199 76 196.500 85 196.500 95C188 90.500 179 87.500 171 87Z;M171 87L184 69L204 68C201 70 199 73 197 76C187 78 177 83 171 87Z;M171 87L184 69L204 68C201 70 199 73 197 76C187 78 177 83 171 87Z;M171 87L184 69L204 68C199 76 196.500 85 196.500 95C188 90.500 179 87.500 171 87Z"/></path><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500L147 96L165 86Z" fill="#E5F3FE"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500L147 96L165 86Z;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500L147 96L165 86Z;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z"/></path><g clip-path="url(#skJaw)" fill="none" stroke="#fff" stroke-linecap="butt"><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" stroke-width="14" opacity=".055"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" stroke-width="11.5" opacity=".055"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" stroke-width="9" opacity=".055"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" stroke-width="7" opacity=".055"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" stroke-width="5" opacity=".055"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path></g><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" fill="none" stroke="#72B0E7" stroke-width="3.200"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path></g><path d="M50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87C166 90 157 95.500 150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77Z" fill="url(#skG)"/><g clip-path="url(#skBody)"><path d="M218 62C204 67 190 68 174 70C156 72 142 79 122 80C100 82 80 78 68 76C61 75 55 76 50 77L46 130H172V96L218 62Z" fill="#E9F6FF" opacity=".9"/><ellipse cx="165" cy="51" rx="27" ry="8" transform="rotate(9 165 51)" fill="url(#skHi)" opacity="0.6"/><ellipse cx="95" cy="61" rx="22" ry="6" transform="rotate(-9 95 61)" fill="url(#skHi)" opacity="0.45"/><ellipse cx="115" cy="27" rx="6" ry="17" transform="rotate(-31 115 27)" fill="url(#skHi)" opacity="0.6"/><g fill="none" stroke="#fff" stroke-linecap="butt"><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="14" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="14" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="13" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="13" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="12" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="12" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="11" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="11" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="10" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="10" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="9" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="9" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="8" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="8" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="7" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="7" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="6" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="6" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="5" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="5" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="4" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="4" opacity="0.028"/></g></g><path d="M204.800 68.300C204.400 71.500 203 74.200 200.900 76.400C200.200 74.200 199.700 71.800 199.200 69ZM198.800 68.800C198.100 73.800 196.200 77.800 193.300 80.800C192.600 77.800 192.400 74.400 192.100 70.800ZM191.600 70.800C190.800 75.800 188.800 80 185.900 83C185.200 80.200 184.900 77.200 184.600 74ZM184.200 74.200C183.600 78.400 182.100 81.600 179.800 83.800C179.300 81.800 179 79.600 178.800 77.400Z" transform="translate(0 .7)" fill="#fff" stroke="#fff" stroke-width=".6"/><path d="M50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" fill="none" stroke="#72B0E7" stroke-width="3.200"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77" fill="none" stroke="#72B0E7" stroke-width="3.200"/><path d="M155 67L151 77C140 99 125 117 101 126C111 113 117 99 119 80L121 67Z" fill="url(#skP)"/><g clip-path="url(#skPec)" fill="none" stroke="#fff"><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="14" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="13" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="12" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="11" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="10" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="9" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="8" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="7" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="6" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="5" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="4" opacity="0.028"/></g><ellipse cx="129" cy="100" rx="4" ry="15" transform="rotate(38 129 100)" fill="url(#skHi)" opacity="0.7"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" fill="none" stroke="#72B0E7" stroke-width="3.200"/><path d="M139.500 61q-4 8.500 0 16.500M149 59q-4.500 9 0 18M158.500 59q-3.500 7.500 0 14.500" fill="none" stroke="#63A0DC" stroke-width="2.500"/><g fill="#fff"><ellipse cx="160" cy="49" rx="4.200" ry="2" transform="rotate(10 160 49)" opacity=".95"/><circle cx="168.500" cy="50.500" r="1.100" opacity=".9"/><ellipse cx="110" cy="19" rx="1.500" ry="3.200" transform="rotate(-36 110 19)" opacity=".9"/></g><ellipse cx="181" cy="54" rx="12" ry="5" transform="rotate(20 181 54)" fill="url(#skSh)"/><path d="M175.500 55.500C180 55.500 186 57.500 190 60.500C189 64.500 185.500 66.200 182.200 65.800C178 65.200 175.800 61 175.500 55.500Z" fill="#43263A"/><circle cx="184.400" cy="60.300" r="1.600" fill="#fff"/><circle cx="180.400" cy="62.900" r=".750" fill="#fff" opacity=".85"/></g></svg></div>
         <div class="squid"><div class="squid-bob"><span id="gameFxBack"></span><span id="gameAccBack"></span><img class="main" id="gameSquidImg" src="squid-50.png" alt="花枝"><span id="gameAcc"></span><span id="gameFx"></span></div></div>
+        <div class="pet" id="seaPet" aria-hidden="true"></div>
+        <div class="visitor" id="visitor" aria-live="polite"></div>
         <span class="plus" id="shellPlus" aria-hidden="true">+1 貝殼</span>
 
         <div class="hud">
@@ -728,17 +1032,25 @@
       <div class="house-stage" id="houseStage">
         <div class="backdrop" id="houseBackdrop"></div>
         <div class="squid-pic" id="houseSquid"></div>
+        <div class="pet" id="housePet" aria-hidden="true"></div>
       </div>
       <div class="house-stats">
-        <div class="big"><span id="houseShells">0</span> 貝殼</div>
+        <div class="big"><span id="houseShells">0</span> 貝殼<button type="button" class="link-btn help-link" id="houseHelp">怎麼拿？</button></div>
         <div>
           <div class="sub" id="houseStreak"></div>
           <div class="sub" id="houseKm"></div>
         </div>
       </div>
     </div>
+    <div class="card" id="limCard">
+      <div class="shop-head"><h2>本月限定</h2><small id="limLeft"></small></div>
+      <div class="lim-hero" id="limHero"></div>
+      <div class="lim-book-head"><b>限定收藏冊</b><small id="limCount"></small></div>
+      <div class="lim-book" id="limBook"></div>
+    </div>
     <div class="card">
       <div class="shop-head"><h2>花枝商店（點一下購買或換上）</h2><small id="collectCount"></small></div>
+      <div class="sale-tag" id="saleTag" hidden>生日月：花枝商店全部 8 折</div>
       <div class="seg-toggle" id="shopTabs">
         <button type="button" class="seg-btn active" data-tab="scene">風景</button>
         <button type="button" class="seg-btn" data-tab="color">花枝顏色</button>
@@ -746,6 +1058,12 @@
         <button type="button" class="seg-btn" data-tab="acc">裝扮</button>
       </div>
       <div class="shop" id="shopGrid"></div>
+    </div>
+    <div class="card" id="dexCard">
+      <div class="shop-head"><h2>海洋圖鑑</h2><small id="dexCount"></small></div>
+      <div class="dex-grid" id="dexGrid"></div>
+      <div class="dex-info" id="dexInfo"></div>
+      <div class="field-note">走路時偶爾會游過來，不用按手機。一角鯨和海天使只在社群日出現。同一種遇到 3 次可以帶牠一起游，10 隻收齊送彩虹花枝。</div>
     </div>
     <div class="card">
       <h2>獎勵券</h2>
@@ -783,6 +1101,11 @@
   <div class="modal">
     <h3>設定</h3>
     <div class="field">
+      <label>畫面大小</label>
+      <div class="seg-toggle" id="bigToggle"><button type="button" class="seg-btn" data-big="0">標準</button><button type="button" class="seg-btn" data-big="1">大字</button></div>
+      <div class="field-note">大字：小字放大、淺灰字變深，走路時按鍵加大、海景縮小一點。</div>
+    </div>
+    <div class="field">
       <label>Apple 捷徑名稱</label>
       <input type="text" id="shortcutNameInput" placeholder="例如：DD05記錄">
       <div class="field-note">要跟你在「捷徑」App 裡建立的捷徑名稱完全一致。設定教學在下方連結。</div>
@@ -793,6 +1116,12 @@
     <div class="field" style="margin-top:20px;">
       <label>體重 kg（用來估算熱量）</label>
       <input type="number" id="weightInput" placeholder="50" inputmode="decimal">
+    </div>
+
+    <div class="field">
+      <label>生日月份（那個月花枝商店打 8 折）</label>
+      <select id="birthSelect"><option value="">還沒設定</option><option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option><option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option><option value="7">7 月</option><option value="8">8 月</option><option value="9">9 月</option><option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option></select>
+      <div class="field-note" id="birthNote">設定後就不能改。</div>
     </div>
 
     <div class="field">
@@ -826,7 +1155,7 @@
       <button class="btn-secondary" id="disconnectBtn" style="flex:1;">中斷藍牙連線</button>
       <button class="btn-primary" id="closeSettingsBtn" style="flex:1;">完成</button>
     </div>
-    <div style="text-align:center; color:var(--text-faint); font-size:11px; margin-top:16px;">版本 v10 · 花枝游泳版</div>
+    <div style="text-align:center; color:var(--text-faint); font-size:11px; margin-top:16px;">版本 v16 · 花枝游泳版</div>
   </div>
 </div>
 
@@ -1240,6 +1569,7 @@
     card.style.cssText='background:#fff;border-radius:18px;padding:22px 20px;max-width:320px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.22);animation:dlgIn .25s cubic-bezier(.22,1,.36,1);';
     const p=document.createElement('div');
     p.textContent=msg;
+    p.className='alert-msg';
     p.style.cssText='font-size:15px;font-weight:700;color:#241D14;margin-bottom:16px;line-height:1.5;';
     card.appendChild(p);
     const row=document.createElement('div');
@@ -1247,12 +1577,14 @@
     const close=()=>{ if(backdrop.parentNode) document.body.removeChild(backdrop); };
     if(actionFn){
       const actionBtn=document.createElement('button');
+      actionBtn.className='alert-btn';
       actionBtn.textContent=actionLabel;
       actionBtn.style.cssText='flex:1;padding:12px;border-radius:12px;background:#FF8A3D;color:#2E1400;font-weight:700;font-size:14.5px;border:none;';
       actionBtn.onclick=()=>{ close(); actionFn(); };
       row.appendChild(actionBtn);
     }
     const closeBtn=document.createElement('button');
+    closeBtn.className='alert-btn';
     closeBtn.textContent=actionFn?'取消':'知道了';
     closeBtn.style.cssText='flex:1;padding:12px;border-radius:12px;background:#F3ECE1;color:#241D14;font-weight:600;font-size:14.5px;border:none;';
     closeBtn.onclick=close;
@@ -1707,7 +2039,7 @@
       el.className='program-item'+(p.id===selectedProgramId?' selected':'');
       const meta = TYPE_META[p.type];
       const mine = personalize(p, allSessionsCache);
-      el.innerHTML = `<div class="radio"></div><div class="p-icon ${meta.badge}">${meta.icon}</div><div class="info" style="flex:1;"><div class="t">${p.name}${mine.personalized?'<span class="mine-tag">已照你調整</span>':''}</div><div class="d">${p.desc}</div><span class="spark ${meta.badge}">${programSparkline(mine)}</span></div><div class="right-meta"><span class="type-tag ${meta.badge}">${meta.label}</span><span class="len">${fmtTime(p.totalSec)}</span></div>`;
+      el.innerHTML = `<div class="radio"></div><div class="p-icon ${meta.badge}">${meta.icon}</div><div class="info" style="flex:1;"><div class="t">${p.name}${mine.personalized?'<span class="mine-tag">已照你調整</span>':''}${longTag(p.totalSec)}</div><div class="d">${p.desc}</div><span class="spark ${meta.badge}">${programSparkline(mine)}</span></div><div class="right-meta"><span class="type-tag ${meta.badge}">${meta.label}</span><span class="len">${fmtTime(p.totalSec)}</span></div>`;
       el.addEventListener('click', ()=>{ panelFresh = selectedProgramId!==p.id; selectedProgramId=p.id; renderProgramList(); renderFreeWalkCard(); renderWaveCard(); });
       host.appendChild(el);
       if(p.id===selectedProgramId){ const panel=adjustPanel(p); if(panel){ if(panelFresh) panel.classList.add('enter'); host.appendChild(panel); } panelFresh=false; }
@@ -1919,7 +2251,7 @@
     showSummary(session);
     window.scrollTo(0,0);
     sfx('unlock');
-    speak((clearedWorkout(session) ? '過關！辛苦了' : '辛苦了') + (session.chestOpened ? '。寶箱開了！' : ''));
+    speak((clearedWorkout(session) ? '過關！辛苦了' : '辛苦了') + (lateBonus(session) ? `。走滿${longShellsOf(session) ? '三十' : '十五'}分鐘，多送${lateBonus(session)}個貝殼` : '') + (session.chestOpened ? '。寶箱開了！' : ''));
   }
 
   function showSummary(s){
@@ -1998,7 +2330,7 @@
   }
 
   /* ============ home / calendar ============ */
-  let allSessionsCache = [];
+  let allSessionsCache = [], homeDay = '';
 
   async function refreshHome(){
     allSessionsCache = await loadAllSessions();
@@ -2013,6 +2345,11 @@
     $('monthLabel').textContent = `${y}年${m+1}月`;
 
     renderCalendar(y,m,monthSessions);
+    birthdayHello();
+    homeDay = todayStr();
+    communityHello();
+    limitedHello();
+    if($('view-home').classList.contains('active')) rainbowHello();
     try{ renderChest(allSessionsCache); renderHomeGame(allSessionsCache); renderCoachCard(); }catch(e){ console.warn('home game card failed', e); }
 
     const recentHost = $('recentList');
@@ -2040,6 +2377,8 @@
     const todayD = new Date();
     const isCurMonth = todayD.getFullYear()===y && todayD.getMonth()===m;
 
+    $('cmLegend').innerHTML = `<i>${SHELL_SVG}</i>社群日 ${communityDaysIn(y,m).join('、')} 日`;
+
     for(let i=0;i<firstDow;i++){ const e=document.createElement('div'); e.className='cal-cell empty'; grid.appendChild(e); }
     for(let day=1; day<=daysInMonth; day++){
       const el=document.createElement('div');
@@ -2052,6 +2391,11 @@
       if(isCurMonth && day===todayD.getDate()) cls+=' today';
       el.className=cls;
       el.innerHTML = `<span class="n">${day}</span>`;
+      if(isCommunityDay(new Date(y,m,day,12))){
+        el.classList.add('cm');
+        if(!isCurMonth || day>=todayD.getDate()) el.classList.add('soon');
+        el.insertAdjacentHTML('beforeend', `<span class="cm-shell" aria-label="社群日">${SHELL_SVG}</span>`);
+      }
       grid.appendChild(el);
     }
   }
@@ -2122,6 +2466,9 @@
     $('weightInput').value = s.weightKg>0 ? s.weightKg : DEFAULT_WEIGHT_KG;
     $('voiceToggle').checked = game.voice;
     $('sfxToggle').checked = game.sfx;
+    $('birthSelect').value = game.birthMonth || '';
+    $('birthSelect').disabled = !!game.birthMonth;
+    $('birthNote').textContent = game.birthMonth ? '已經設定好了。' : '設定後就不能改。';
     $('settingsModal').classList.add('open');
   }
   function closeSettings(){
@@ -2134,6 +2481,7 @@
     game.sfx = $('sfxToggle').checked;
     saveGame();
     $('settingsModal').classList.remove('open');
+    askBirthMonth(parseInt($('birthSelect').value, 10));
     refreshHome();
   }
 
@@ -2151,13 +2499,15 @@
   // replaces the drawn version.
   // Painted like the squid itself: soft gradients, same-hue rims, glossy highlights, no dark lines.
   // `back` (optional) is drawn behind the squid so the item can wrap around it.
-  const ACC_DEFS = '<linearGradient id="accCream" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDFA"/><stop offset="1" stop-color="#FFD9C8"/></linearGradient>'
+  const HD_DEFS = '<linearGradient id="hdHorn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6E2"/><stop offset="1" stop-color="#F2BE7E"/></linearGradient><linearGradient id="hdRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9E8E"/><stop offset="1" stop-color="#EF4B4E"/></linearGradient><linearGradient id="hdPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC4CF"/><stop offset="1" stop-color="#FF6F8C"/></linearGradient><linearGradient id="hdPink2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0F3"/><stop offset="1" stop-color="#FFAFC0"/></linearGradient><linearGradient id="hdLeaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9EFC0"/><stop offset="1" stop-color="#72C584"/></linearGradient><linearGradient id="hdPomelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBFAB4"/><stop offset="1" stop-color="#BBD55F"/></linearGradient><linearGradient id="hdPith" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFEF6"/><stop offset="1" stop-color="#F6EDC4"/></linearGradient><linearGradient id="hdFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCEBFA"/></linearGradient><linearGradient id="hdStraw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEFC2"/><stop offset="1" stop-color="#EDBE63"/></linearGradient><linearGradient id="hdPumpkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD25C"/><stop offset="1" stop-color="#FF8A1F"/></linearGradient><linearGradient id="hdBamboo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6E89A"/><stop offset="1" stop-color="#5FAE55"/></linearGradient><linearGradient id="hdNavy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#97AEE8"/><stop offset="1" stop-color="#5A6FB4"/></linearGradient><linearGradient id="hdTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9EE6DC"/><stop offset="1" stop-color="#3BB2A8"/></linearGradient><linearGradient id="hdGinkgo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE37A"/><stop offset="1" stop-color="#FBA71E"/></linearGradient><linearGradient id="hdFeather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFE7A8"/></linearGradient>';
+  const ACC_DEFS = HD_DEFS + '<linearGradient id="accCream" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDFA"/><stop offset="1" stop-color="#FFD9C8"/></linearGradient>'
     + '<linearGradient id="accSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBE9FC"/><stop offset="1" stop-color="#86BEEA"/></linearGradient>'
     + '<linearGradient id="accGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#FFC466"/></linearGradient>'
     + '<linearGradient id="accPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD3D2"/><stop offset="1" stop-color="#FF8F93"/></linearGradient>'
     + '<linearGradient id="accCoral" gradientUnits="userSpaceOnUse" x1="0" y1="134" x2="0" y2="180"><stop offset="0" stop-color="#FFC0AC"/><stop offset="1" stop-color="#FB826A"/></linearGradient>'
     + '<linearGradient id="accFoam" gradientUnits="userSpaceOnUse" x1="0" y1="134" x2="0" y2="180"><stop offset="0" stop-color="#FFFDFB"/><stop offset="1" stop-color="#FFDFD1"/></linearGradient>'
     + '<radialGradient id="accLens" cx="0.35" cy="0.3" r="0.85"><stop offset="0" stop-color="#E0A487" stop-opacity="0.5"/><stop offset="1" stop-color="#7A4338" stop-opacity="0.74"/></radialGradient>';
+  const LIMITED_PRICE = 200;
   const ACCESSORIES = [
     {id:'bow', name:'蝴蝶結', price:100, svg:'<g transform="translate(133 50) rotate(22)" stroke="#F5858C" stroke-width="2.6" stroke-linejoin="round" fill="url(#accPink)"><path d="M-3 0C-11-17-29-19-29-4C-29 13-13 17-3 3Z"/><path d="M3 0C11-17 29-19 29-4C29 13 13 17 3 3Z"/><circle r="7.5"/></g><g transform="translate(133 50) rotate(22)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity="0.9"><path d="M-23-7q3-6 10-5M13-12q7-1 9 5M-3-3h0.1"/></g>'},
     {id:'cap', name:'船長帽', price:200, svg:'<path d="M69 48C66 27 80 13 100 13S134 27 131 48Z" fill="url(#accCream)" stroke="#FBAE96" stroke-width="2.8" stroke-linejoin="round"/><path d="M67 45Q100 36 133 45L135 55Q100 46 65 55Z" fill="url(#accSky)" stroke="#7FB6E2" stroke-width="2.4" stroke-linejoin="round"/><path d="M64 54Q100 45 136 54Q129 66 100 64Q71 66 64 54Z" fill="url(#accSky)" stroke="#74ACDC" stroke-width="2.4" stroke-linejoin="round"/><circle cx="100" cy="30" r="8" fill="url(#accGold)" stroke="#F6B257" stroke-width="2"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M77 33q2-10 12-14" stroke-width="4.5"/><path d="M75 57q11-5 25-5" stroke-width="3" opacity="0.8"/></g><circle cx="97.5" cy="27.5" r="2.2" fill="#fff"/>'},
@@ -2166,6 +2516,34 @@
       back:'<g fill="none"><path d="M42 154A58 14 0 0 1 158 154" stroke="#84B9E6" stroke-width="19"/><path d="M42 154A58 14 0 0 1 158 154" stroke="url(#accFoam)" stroke-width="14.5"/><path d="M42 154A58 14 0 0 1 158 154" stroke="url(#accSky)" stroke-width="14.5" pathLength="100" stroke-dasharray="0 12 15 46 15 12"/></g>',
       svg:'<g fill="none"><path d="M43.3 150.7A58 16 0 1 0 156.7 150.7" stroke="#84B9E6" stroke-width="19"/><path d="M43.3 150.7A58 16 0 1 0 156.7 150.7" stroke="url(#accFoam)" stroke-width="14.5"/><path d="M43.3 150.7A58 16 0 1 0 156.7 150.7" stroke="url(#accSky)" stroke-width="14.5" pathLength="100" stroke-dasharray="0 17 18 30 18 17"/><path d="M44 151A56 16 0 0 0 156 151" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity="0.95" pathLength="100" stroke-dasharray="11 6 1 82" stroke-dashoffset="-6"/></g>'},
     {id:'crown', name:'皇冠', price:1000, svg:'<path d="M73 50C70 40 68 31 68 23q0-5 4-2l14 11 10-17q4-5 8 0l10 17 14-11q4-3 4 2c0 8-2 17-5 27Q100 43 73 50Z" fill="url(#accGold)" stroke="#F6B04E" stroke-width="2.8" stroke-linejoin="round"/><path d="M72 48q28-8 56 0l-1 8q-27-7-54 0Z" fill="url(#accGold)" stroke="#F6B04E" stroke-width="2.4" stroke-linejoin="round"/><g fill="url(#accPink)" stroke="#F5858C" stroke-width="1.4"><circle cx="69" cy="20" r="4.6"/><circle cx="100" cy="11" r="5"/><circle cx="131" cy="20" r="4.6"/><circle cx="100" cy="37" r="5.8"/></g><g fill="#fff"><circle cx="98" cy="35" r="2"/><circle cx="98.5" cy="9.5" r="1.6"/></g><path d="M77 33q1 7 3 11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity="0.9"/>'},
+    // one a month, only sold in that month; all twelve bring the last one
+    {id:'h01', name:'元旦派對帽', month:1, price:LIMITED_PRICE,
+      svg:'<path d="M76 52L108 7Q112 2 115 8L135 56Q106 45 76 52Z" fill="url(#hdPink)" stroke="#EC5A78" stroke-width="2.6" stroke-linejoin="round"/><path d="M86.5 37.5Q106 33 126.6 37.5L129.6 44.5Q106 39.5 81.5 45Z" fill="#fff" opacity=".88"/><path d="M97.5 22Q109 19.5 119.8 22L122.6 28.5Q108 25.5 93.5 28.5Z" fill="url(#accGold)"/><path d="M87 42L104 17" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" opacity="0.8"/><path d="M74 52q6-8 13-2q6-8 13-2q6-7 13-1q6-7 13 1q7-4 11 6q-4 5-10 3q-22-8-43 1q-9 2-10-6Z" fill="url(#hdFur)" stroke="#BFD6EE" stroke-width="2" stroke-linejoin="round"/><path d="M120.0 7.0Q122.5 10.8 118.1 12.1Q117.6 16.7 113.4 14.9Q110.1 18.0 108.0 13.9Q103.4 14.2 104.5 9.7Q100.8 7.0 104.5 4.3Q103.4 -0.2 108.0 0.1Q110.1 -4.0 113.4 -0.9Q117.6 -2.7 118.1 1.9Q122.5 3.2 120.0 7.0Z" fill="url(#accGold)" stroke="#F6B04E" stroke-width="1.8" stroke-linejoin="round"/><circle cx="109.5" cy="4.5" r="2" fill="#fff"/><polygon points="58.0,28.0 60.4,33.6 66.0,36.0 60.4,38.4 58.0,44.0 55.6,38.4 50.0,36.0 55.6,33.6" fill="#FFD45C"/><polygon points="150.0,19.5 151.9,24.1 156.5,26.0 151.9,27.9 150.0,32.5 148.1,27.9 143.5,26.0 148.1,24.1" fill="#7FD0F5"/><polygon points="160.0,61.0 161.5,64.5 165.0,66.0 161.5,67.5 160.0,71.0 158.5,67.5 155.0,66.0 158.5,64.5" fill="#FFD45C"/><polygon points="44.0,64.5 45.6,68.4 49.5,70.0 45.6,71.6 44.0,75.5 42.4,71.6 38.5,70.0 42.4,68.4" fill="#FF8FA8"/><g stroke-width="4" stroke-linecap="round"><path d="M62 58l7 3" stroke="#7FD0F5"/><path d="M148 46l6-5" stroke="#FF8FA8"/><path d="M50 50l2-7" stroke="#8FD99A"/></g>'},
+    {id:'h02', name:'新年小羊角', month:2, price:LIMITED_PRICE,
+      svg:'<g><path d="M110 50C122 28 160 28 168 56C175 82 156 98 140 90C129 84 128 68 140 66C147 65 151 71 147 75C154 76 158 68 154 60C148 47 130 48 118 64Z" fill="url(#hdHorn)" stroke="#DFA362" stroke-width="2.6" stroke-linejoin="round"/><g fill="none" stroke="#DFA362" stroke-width="2.2" stroke-linecap="round" opacity=".55"><path d="M127 38q1 8 -3 13"/><path d="M144 36q-2 8 -6 12"/><path d="M160 46q-6 4 -10 9"/><path d="M168 65q-7 0 -13 2"/><path d="M160 85q-4 -5 -10 -9"/></g><path d="M121 40q12-9 27-6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity="0.95"/><circle cx="163" cy="55" r="2.3" fill="#fff"/></g><g transform="matrix(-1 0 0 1 200 0)"><path d="M110 50C122 28 160 28 168 56C175 82 156 98 140 90C129 84 128 68 140 66C147 65 151 71 147 75C154 76 158 68 154 60C148 47 130 48 118 64Z" fill="url(#hdHorn)" stroke="#DFA362" stroke-width="2.6" stroke-linejoin="round"/><g fill="none" stroke="#DFA362" stroke-width="2.2" stroke-linecap="round" opacity=".55"><path d="M127 38q1 8 -3 13"/><path d="M144 36q-2 8 -6 12"/><path d="M160 46q-6 4 -10 9"/><path d="M168 65q-7 0 -13 2"/><path d="M160 85q-4 -5 -10 -9"/></g><path d="M121 40q12-9 27-6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity="0.95"/><circle cx="163" cy="55" r="2.3" fill="#fff"/></g><g transform="translate(100 45)" stroke="#DD3F42" stroke-width="2.4" stroke-linejoin="round" fill="url(#hdRed)"><path d="M-3 0C-10-13-25-14-25-2C-25 11-11 13-3 3Z"/><path d="M3 0C10-13 25-14 25-2C25 11 11 13 3 3Z"/><circle r="6.5"/></g><circle cx="100" cy="59" r="9" fill="url(#accGold)" stroke="#EFA746" stroke-width="2.2"/><path d="M93 61h14M100 61v6" stroke="#C98327" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="96.5" cy="55.5" r="2.3" fill="#fff"/><path d="M82 41q4-4 9-2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.95"/><path d="M108 39q6-3 10 2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.95"/>'},
+    {id:'h03', name:'賞櫻髮夾', month:3, price:LIMITED_PRICE,
+      svg:'<g transform="translate(137 72) rotate(40)"><path d="M0 0C8-9 20-9 25 0C20 9 8 9 0 0Z" fill="url(#hdLeaf)" stroke="#62B475" stroke-width="2"/></g><g transform="translate(112 34) rotate(-55)"><path d="M0 0C8-9 20-9 25 0C20 9 8 9 0 0Z" fill="url(#hdLeaf)" stroke="#62B475" stroke-width="2"/></g><path transform="translate(128 52) rotate(8) scale(1.059)" d="M0 0C-7-5-10-15-4-17L0-13.5L4-17C10-15 7-5 0 0Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="2.08" stroke-linejoin="round"/><path transform="translate(128 52) rotate(80) scale(1.059)" d="M0 0C-7-5-10-15-4-17L0-13.5L4-17C10-15 7-5 0 0Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="2.08" stroke-linejoin="round"/><path transform="translate(128 52) rotate(152) scale(1.059)" d="M0 0C-7-5-10-15-4-17L0-13.5L4-17C10-15 7-5 0 0Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="2.08" stroke-linejoin="round"/><path transform="translate(128 52) rotate(224) scale(1.059)" d="M0 0C-7-5-10-15-4-17L0-13.5L4-17C10-15 7-5 0 0Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="2.08" stroke-linejoin="round"/><path transform="translate(128 52) rotate(296) scale(1.059)" d="M0 0C-7-5-10-15-4-17L0-13.5L4-17C10-15 7-5 0 0Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="2.08" stroke-linejoin="round"/><circle cx="128" cy="52" r="4.3" fill="#FFD45C" stroke="#F0A93A" stroke-width="1.3"/><circle cx="126.7" cy="50.7" r="1.3" fill="#fff"/><path transform="translate(106 40) rotate(-20) scale(0.676)" d="M0 0C-7-5-10-15-4-17L0-13.5L4-17C10-15 7-5 0 0Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="3.25" stroke-linejoin="round"/><path transform="translate(106 40) rotate(52) scale(0.676)" d="M0 0C-7-5-10-15-4-17L0-13.5L4-17C10-15 7-5 0 0Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="3.25" stroke-linejoin="round"/><path transform="translate(106 40) rotate(124) scale(0.676)" d="M0 0C-7-5-10-15-4-17L0-13.5L4-17C10-15 7-5 0 0Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="3.25" stroke-linejoin="round"/><path transform="translate(106 40) rotate(196) scale(0.676)" d="M0 0C-7-5-10-15-4-17L0-13.5L4-17C10-15 7-5 0 0Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="3.25" stroke-linejoin="round"/><path transform="translate(106 40) rotate(268) scale(0.676)" d="M0 0C-7-5-10-15-4-17L0-13.5L4-17C10-15 7-5 0 0Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="3.25" stroke-linejoin="round"/><circle cx="106" cy="40" r="2.8" fill="#FFD45C" stroke="#F0A93A" stroke-width="1.3"/><circle cx="105.2" cy="39.2" r="0.8" fill="#fff"/><path transform="translate(139 73) rotate(30) scale(0.618)" d="M0 0C-7-5-10-15-4-17L0-13.5L4-17C10-15 7-5 0 0Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="3.56" stroke-linejoin="round"/><path transform="translate(139 73) rotate(102) scale(0.618)" d="M0 0C-7-5-10-15-4-17L0-13.5L4-17C10-15 7-5 0 0Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="3.56" stroke-linejoin="round"/><path transform="translate(139 73) rotate(174) scale(0.618)" d="M0 0C-7-5-10-15-4-17L0-13.5L4-17C10-15 7-5 0 0Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="3.56" stroke-linejoin="round"/><path transform="translate(139 73) rotate(246) scale(0.618)" d="M0 0C-7-5-10-15-4-17L0-13.5L4-17C10-15 7-5 0 0Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="3.56" stroke-linejoin="round"/><path transform="translate(139 73) rotate(318) scale(0.618)" d="M0 0C-7-5-10-15-4-17L0-13.5L4-17C10-15 7-5 0 0Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="3.56" stroke-linejoin="round"/><circle cx="139" cy="73" r="2.5" fill="#FFD45C" stroke="#F0A93A" stroke-width="1.3"/><circle cx="138.3" cy="72.3" r="0.7" fill="#fff"/><g fill="url(#hdPink2)" stroke="#F4809A" stroke-width="1.6"><path transform="translate(60 52) rotate(-30)" d="M0 0C-6-4-7-11-2-12L0-10L2-12C7-11 6-4 0 0Z"/><path transform="translate(158 34) rotate(45)" d="M0 0C-6-4-7-11-2-12L0-10L2-12C7-11 6-4 0 0Z"/><path transform="translate(70 30) rotate(70)" d="M0 0C-5-3-6-9-2-10L0-8L2-10C6-9 5-3 0 0Z"/></g>'},
+    {id:'h04', name:'兒童節螺旋槳帽', month:4, price:LIMITED_PRICE,
+      svg:'<path d="M70 54C70 32 84 22 100 22S130 32 130 54Q100 44 70 54Z" fill="url(#accGold)" stroke="#F6B04E" stroke-width="2.6" stroke-linejoin="round"/><path d="M70 54C70 34 82 23 99 22C90 30 85 40 85 49Q77 51 70 54Z" fill="url(#hdPink)" stroke="#EC5A78" stroke-width="2.2" stroke-linejoin="round"/><path d="M130 54C130 34 118 23 101 22C110 30 115 40 115 49Q123 51 130 54Z" fill="url(#accSky)" stroke="#74ACDC" stroke-width="2.2" stroke-linejoin="round"/><path d="M66 53Q100 39 134 53Q136 61 129 61Q100 49 71 61Q64 61 66 53Z" fill="url(#accSky)" stroke="#74ACDC" stroke-width="2.4" stroke-linejoin="round"/><path d="M79 38q5-9 14-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" opacity="0.95"/><path d="M100 22V11" stroke="#F6B04E" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M99 10C90 0 70 1 70 9S90 17 99 10Z" fill="url(#hdPink)" stroke="#EC5A78" stroke-width="2.2" stroke-linejoin="round"/><path d="M101 10C110 0 130 1 130 9S110 17 101 10Z" fill="url(#hdTeal)" stroke="#2E9C93" stroke-width="2.2" stroke-linejoin="round"/><circle cx="100" cy="10" r="5.5" fill="url(#accGold)" stroke="#F6B04E" stroke-width="2"/><circle cx="98" cy="8" r="1.6" fill="#fff"/><path d="M76 7q7-4 14-1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.95"/><path d="M110 6q7-3 14 1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.95"/>'},
+    {id:'h05', name:'母親節康乃馨花圈', month:5, price:LIMITED_PRICE,
+      svg:'<g transform="translate(72 56) rotate(150) scale(1.05)"><path d="M0 0C7-10 21-10 27 0C21 10 7 10 0 0Z" fill="url(#hdLeaf)" stroke="#62B475" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 0h16" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".8"/></g><g transform="translate(128 56) rotate(30) scale(1.05)"><path d="M0 0C7-10 21-10 27 0C21 10 7 10 0 0Z" fill="url(#hdLeaf)" stroke="#62B475" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 0h16" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".8"/></g><g transform="translate(84 40) rotate(215) scale(0.85)"><path d="M0 0C7-10 21-10 27 0C21 10 7 10 0 0Z" fill="url(#hdLeaf)" stroke="#62B475" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 0h16" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".8"/></g><g transform="translate(116 40) rotate(-35) scale(0.85)"><path d="M0 0C7-10 21-10 27 0C21 10 7 10 0 0Z" fill="url(#hdLeaf)" stroke="#62B475" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 0h16" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".8"/></g><path d="M86.0 62.0Q89.6 66.4 84.3 68.5Q85.1 74.1 79.5 73.3Q77.4 78.6 73.0 75.0Q68.6 78.6 66.5 73.3Q60.9 74.1 61.7 68.5Q56.4 66.4 60.0 62.0Q56.4 57.6 61.7 55.5Q60.9 49.9 66.5 50.7Q68.6 45.4 73.0 49.0Q77.4 45.4 79.5 50.7Q85.1 49.9 84.3 55.5Q89.6 57.6 86.0 62.0Z" fill="url(#hdPink)" stroke="#EC5A78" stroke-width="2.2" stroke-linejoin="round"/><path d="M80.9 64.3Q81.8 69.1 76.9 68.6Q74.5 72.9 71.1 69.3Q66.5 71.0 66.2 66.1Q61.5 64.5 64.4 60.5Q61.9 56.3 66.7 55.1Q67.5 50.3 71.9 52.4Q75.7 49.3 77.7 53.8Q82.6 53.7 81.2 58.4Q85.0 61.6 80.9 64.3Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="1.6" stroke-linejoin="round"/><path d="M76.8 61.0Q77.4 64.1 74.2 63.9Q71.8 65.9 70.4 63.1Q67.5 62.0 69.2 59.4Q68.6 56.3 71.8 56.5Q74.2 54.4 75.6 57.3Q78.5 58.3 76.8 61.0Z" fill="url(#hdPink)" opacity=".85"/><path d="M63.9 60.0q1.3 -7.2 7.8 -8.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" opacity="0.95"/><path d="M140.0 62.0Q143.6 66.4 138.3 68.5Q139.1 74.1 133.5 73.3Q131.4 78.6 127.0 75.0Q122.6 78.6 120.5 73.3Q114.9 74.1 115.7 68.5Q110.4 66.4 114.0 62.0Q110.4 57.6 115.7 55.5Q114.9 49.9 120.5 50.7Q122.6 45.4 127.0 49.0Q131.4 45.4 133.5 50.7Q139.1 49.9 138.3 55.5Q143.6 57.6 140.0 62.0Z" fill="url(#hdPink)" stroke="#EC5A78" stroke-width="2.2" stroke-linejoin="round"/><path d="M134.9 64.3Q135.8 69.1 130.9 68.6Q128.5 72.9 125.1 69.3Q120.5 71.0 120.2 66.1Q115.5 64.5 118.4 60.5Q115.9 56.3 120.7 55.1Q121.5 50.3 125.9 52.4Q129.7 49.3 131.7 53.8Q136.6 53.7 135.2 58.4Q139.0 61.6 134.9 64.3Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="1.6" stroke-linejoin="round"/><path d="M130.8 61.0Q131.4 64.1 128.2 63.9Q125.8 65.9 124.4 63.1Q121.5 62.0 123.2 59.4Q122.6 56.3 125.8 56.5Q128.2 54.4 129.6 57.3Q132.5 58.3 130.8 61.0Z" fill="url(#hdPink)" opacity=".85"/><path d="M117.9 60.0q1.3 -7.2 7.8 -8.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" opacity="0.95"/><path d="M117.0 43.0Q121.7 48.8 114.7 51.5Q115.9 58.9 108.5 57.7Q105.8 64.7 100.0 60.0Q94.2 64.7 91.5 57.7Q84.1 58.9 85.3 51.5Q78.3 48.8 83.0 43.0Q78.3 37.2 85.3 34.5Q84.1 27.1 91.5 28.3Q94.2 21.3 100.0 26.0Q105.8 21.3 108.5 28.3Q115.9 27.1 114.7 34.5Q121.7 37.2 117.0 43.0Z" fill="url(#hdPink)" stroke="#EC5A78" stroke-width="2.2" stroke-linejoin="round"/><path d="M110.3 46.0Q111.5 52.3 105.1 51.6Q101.9 57.2 97.5 52.6Q91.5 54.8 91.0 48.4Q85.0 46.3 88.8 41.1Q85.5 35.5 91.8 34.0Q92.8 27.7 98.6 30.5Q103.5 26.3 106.1 32.2Q112.5 32.2 110.7 38.3Q115.7 42.4 110.3 46.0Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="1.6" stroke-linejoin="round"/><path d="M105.0 41.6Q105.7 45.7 101.6 45.5Q98.5 48.1 96.6 44.4Q92.7 43.1 95.0 39.6Q94.3 35.6 98.4 35.8Q101.5 33.1 103.4 36.8Q107.3 38.2 105.0 41.6Z" fill="url(#hdPink)" opacity=".85"/><path d="M88.1 40.5q1.7 -9.4 10.2 -11.1" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" opacity="0.95"/>'},
+    {id:'h06', name:'端午粽子帽', month:6, price:LIMITED_PRICE,
+      svg:'<path d="M100 5Q105 5 108 10L136 50Q140 60 128 61H72Q60 60 64 50L92 10Q95 5 100 5Z" fill="url(#hdBamboo)" stroke="#4E9A48" stroke-width="2.8" stroke-linejoin="round"/><g fill="none" stroke="#4E9A48" stroke-width="2" stroke-linecap="round" opacity=".6"><path d="M99 9Q90 34 70 56"/><path d="M103 12Q110 36 132 54"/><path d="M84 58Q104 44 124 58"/></g><path d="M80 29Q100 38 121 29" fill="none" stroke="#F0504F" stroke-width="4.5" stroke-linecap="round"/><path d="M70 45Q100 58 131 45" fill="none" stroke="#F0504F" stroke-width="4.5" stroke-linecap="round"/><g stroke="#F0504F" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M122 49q12 4 13 16"/><path d="M122 49q4 11 2 20"/></g><circle cx="122" cy="49" r="5" fill="url(#hdRed)" stroke="#DD3F42" stroke-width="1.8"/><g fill="url(#accGold)" stroke="#F6B04E" stroke-width="1.6" stroke-linejoin="round"><path d="M135 63l-5 11q6 4 11-1Z"/><path d="M124 67l-5 10q5 5 10 0Z"/></g><path d="M86 25L97 10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.95"/><circle cx="78" cy="48" r="2.2" fill="#fff"/>'},
+    {id:'h07', name:'夏日草帽', month:7, price:LIMITED_PRICE,
+      svg:'<path d="M46 56C46 46 70 40 100 40S154 46 154 56S128 66 100 66S46 66 46 56Z" fill="url(#hdStraw)" stroke="#D9A24C" stroke-width="2.6"/><path d="M72 52C72 28 84 17 100 17S128 28 128 52Q100 61 72 52Z" fill="url(#hdStraw)" stroke="#D9A24C" stroke-width="2.6" stroke-linejoin="round"/><g fill="none" stroke="#D9A24C" stroke-width="1.5" opacity=".55" stroke-linecap="round"><path d="M80 27q20-8 40 0"/><path d="M75 36q25-9 50 0"/><path d="M56 57q10 5 24 6"/><path d="M120 63q14-1 24-6"/></g><path d="M72.5 42Q100 51 127.5 42L128 51Q100 61 72 51Z" fill="url(#accSky)" stroke="#74ACDC" stroke-width="2.2" stroke-linejoin="round"/><g fill="url(#accSky)" stroke="#74ACDC" stroke-width="2" stroke-linejoin="round"><path d="M126 49q10 8 8 22l-7-4l-6 5q-2-13 1-20Z"/></g><path transform="translate(123 47) rotate(10) scale(0.588)" d="M0 0C-7-5-10-15-4-17L0-13.5L4-17C10-15 7-5 0 0Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="3.74" stroke-linejoin="round"/><path transform="translate(123 47) rotate(82) scale(0.588)" d="M0 0C-7-5-10-15-4-17L0-13.5L4-17C10-15 7-5 0 0Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="3.74" stroke-linejoin="round"/><path transform="translate(123 47) rotate(154) scale(0.588)" d="M0 0C-7-5-10-15-4-17L0-13.5L4-17C10-15 7-5 0 0Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="3.74" stroke-linejoin="round"/><path transform="translate(123 47) rotate(226) scale(0.588)" d="M0 0C-7-5-10-15-4-17L0-13.5L4-17C10-15 7-5 0 0Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="3.74" stroke-linejoin="round"/><path transform="translate(123 47) rotate(298) scale(0.588)" d="M0 0C-7-5-10-15-4-17L0-13.5L4-17C10-15 7-5 0 0Z" fill="url(#hdPink2)" stroke="#F4809A" stroke-width="3.74" stroke-linejoin="round"/><circle cx="123" cy="47" r="2.4" fill="#FFD45C" stroke="#F0A93A" stroke-width="1.3"/><circle cx="122.3" cy="46.3" r="0.7" fill="#fff"/><path d="M80 36q4-12 17-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.95"/><path d="M55 52q9-6 18-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.95"/>'},
+    {id:'h08', name:'父親節紳士帽', month:8, price:LIMITED_PRICE,
+      svg:'<g transform="rotate(-9 100 40)"><path d="M80 43L83 12Q100 5 117 12L120 43Z" fill="url(#hdNavy)" stroke="#4E62A8" stroke-width="2.6" stroke-linejoin="round"/><path d="M81.5 32Q100 37 118.5 32L119.5 42Q100 47 80.5 42Z" fill="url(#hdRed)" stroke="#DD3F42" stroke-width="1.8" stroke-linejoin="round"/><path d="M66 45Q100 34 134 45Q136 52 126 52Q100 46 74 52Q64 52 66 45Z" fill="url(#hdNavy)" stroke="#4E62A8" stroke-width="2.6" stroke-linejoin="round"/><circle cx="111" cy="37" r="4" fill="url(#accGold)" stroke="#F6B04E" stroke-width="1.4"/><path d="M89 27L91 15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.95"/></g><g transform="translate(100 164)" stroke="#DD3F42" stroke-width="2.4" stroke-linejoin="round" fill="url(#hdRed)"><path d="M-4 0L-23-11Q-28 0-23 11Z"/><path d="M4 0L23-11Q28 0 23 11Z"/><rect x="-7" y="-7" width="14" height="14" rx="5"/></g><g fill="#fff" opacity=".85"><circle cx="83" cy="160" r="1.7"/><circle cx="80" cy="168" r="1.7"/><circle cx="117" cy="160" r="1.7"/><circle cx="120" cy="168" r="1.7"/></g>'},
+    {id:'h09', name:'中秋柚子帽', month:9, price:LIMITED_PRICE,
+      svg:'<g><path d="M72 40C54 44 40 62 40 86C40 92 46 92 50 89C62 80 72 68 80 52Z" fill="url(#hdPomelo)" stroke="#A4BE47" stroke-width="2.6" stroke-linejoin="round"/><path d="M73 47C62 55 52 68 48 82C60 75 69 65 76 53Z" fill="url(#hdPith)"/><path d="M51 71q3-12 13-20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.95"/></g><g transform="matrix(-1 0 0 1 200 0)"><path d="M72 40C54 44 40 62 40 86C40 92 46 92 50 89C62 80 72 68 80 52Z" fill="url(#hdPomelo)" stroke="#A4BE47" stroke-width="2.6" stroke-linejoin="round"/><path d="M73 47C62 55 52 68 48 82C60 75 69 65 76 53Z" fill="url(#hdPith)"/><path d="M51 71q3-12 13-20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.95"/></g><path d="M66 56C62 30 80 18 100 18S138 30 134 56C122 49 112 58 100 53C88 58 78 49 66 56Z" fill="url(#hdPomelo)" stroke="#A4BE47" stroke-width="2.8" stroke-linejoin="round"/><g fill="#fff" opacity=".75"><circle cx="86" cy="34" r="1.5"/><circle cx="96" cy="43" r="1.3"/><circle cx="112" cy="31" r="1.5"/><circle cx="120" cy="43" r="1.3"/><circle cx="104" cy="27" r="1.2"/><circle cx="78" cy="45" r="1.2"/></g><path d="M97 19q-1-8 3-11q5 0 6 3q-3 2-3 8Z" fill="#C9A86A" stroke="#B08D50" stroke-width="1.8" stroke-linejoin="round"/><g transform="translate(104 13) rotate(-18) scale(0.95)"><path d="M0 0C7-10 21-10 27 0C21 10 7 10 0 0Z" fill="url(#hdLeaf)" stroke="#62B475" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 0h16" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".8"/></g><path d="M75 43q2-13 17-19" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" opacity="0.95"/>'},
+    {id:'h10', name:'萬聖節南瓜帽', month:10, price:LIMITED_PRICE,
+      svg:'<path d="M63 55C56 34 72 20 88 24Q94 18 100 21Q106 18 112 24C128 20 144 34 137 55Q100 43 63 55Z" fill="url(#hdPumpkin)" stroke="#E8740F" stroke-width="2.8" stroke-linejoin="round"/><g fill="none" stroke="#E8740F" stroke-width="2.2" stroke-linecap="round" opacity=".75"><path d="M88 25Q76 34 77 49"/><path d="M112 25Q124 34 123 49"/></g><g fill="#8A3D0C"><path d="M86 36l6-8l5 9Z"/><path d="M103 37l5-9l6 8Z"/><path d="M87 42q13 9 27 0q-3 8-13.5 8T87 42Z"/></g><path d="M97 21q-3-13 9-17l5 6q-8 2-6 12Z" fill="url(#hdLeaf)" stroke="#4E9A48" stroke-width="2.2" stroke-linejoin="round"/><path d="M106 15q10-8 17-2q4 5-2 7q-4 0-2-4" fill="none" stroke="#62B475" stroke-width="2.4" stroke-linecap="round"/><path d="M70 42q3-13 14-17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.95"/><circle cx="130" cy="38" r="2.3" fill="#fff"/>'},
+    {id:'h11', name:'秋天圍巾', month:11, price:LIMITED_PRICE,
+      svg:'<path d="M60 154Q100 170 140 154Q146 160 141 168Q100 188 59 168Q54 160 60 154Z" fill="url(#hdTeal)" stroke="#2E9C93" stroke-width="2.6" stroke-linejoin="round"/><g fill="none" stroke="#FFF3C4" stroke-width="4" stroke-linecap="round" opacity=".95"><path d="M72 162l-2 11"/><path d="M90 167l-1 12"/><path d="M110 167l1 12"/></g><path d="M121 170L130 192Q139 195 147 188L136 163Z" fill="url(#hdTeal)" stroke="#2E9C93" stroke-width="2.6" stroke-linejoin="round"/><path d="M128 181l13-6" stroke="#FFF3C4" stroke-width="4" stroke-linecap="round"/><g stroke="#2E9C93" stroke-width="2.4" stroke-linecap="round"><path d="M132 193l1 5M138 193l2 5M144 190l3 4"/></g><path d="M65 160q12 7 27 9" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity="0.95"/><g transform="translate(130 50) rotate(24) scale(1.12)"><path d="M0 7Q1 13 5 16" fill="none" stroke="#D98A12" stroke-width="2.6" stroke-linecap="round"/><path d="M0 8C-3 3-17 3-17-7C-14-15-6-16-2-11Q0-8 0-5Q0-8 2-11C6-16 14-15 17-7C17 3 3 3 0 8Z" fill="url(#hdGinkgo)" stroke="#E79A1C" stroke-width="2" stroke-linejoin="round"/><g fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".8"><path d="M-1 3L-9-7"/><path d="M1 3L9-7"/></g></g><g transform="translate(108 36) rotate(-30) scale(0.86)"><path d="M0 7Q1 13 5 16" fill="none" stroke="#D98A12" stroke-width="2.6" stroke-linecap="round"/><path d="M0 8C-3 3-17 3-17-7C-14-15-6-16-2-11Q0-8 0-5Q0-8 2-11C6-16 14-15 17-7C17 3 3 3 0 8Z" fill="url(#hdGinkgo)" stroke="#E79A1C" stroke-width="2" stroke-linejoin="round"/><g fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".8"><path d="M-1 3L-9-7"/><path d="M1 3L9-7"/></g></g>'},
+    {id:'h12', name:'聖誕帽', month:12, price:LIMITED_PRICE,
+      svg:'<path d="M70 56C73 34 90 9 113 7C137 5 155 22 159 48L148 50C146 38 139 30 127 29C132 36 134 45 134 54Z" fill="url(#hdRed)" stroke="#DD3F42" stroke-width="2.8" stroke-linejoin="round"/><path d="M127 29C121 24 113 23 104 25" fill="none" stroke="#DD3F42" stroke-width="2" stroke-linecap="round" opacity=".7"/><path d="M82 36q8-15 25-20" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" opacity="0.95"/><path d="M64 56q1-9 11-8q6-8 15-3q9-8 18-1q9-6 16 1q11-2 13 8q2 10-10 11q-6 5-14 1q-8 5-16 1q-9 5-17 0q-8 3-13-2q-5-2-3-8Z" fill="url(#hdFur)" stroke="#BFD6EE" stroke-width="2.4" stroke-linejoin="round"/><path d="M165.0 57.0Q168.9 62.4 162.4 64.1Q161.9 70.7 155.9 67.8Q151.2 72.6 148.5 66.5Q141.9 67.2 143.7 60.8Q138.2 57.0 143.7 53.2Q141.9 46.8 148.5 47.5Q151.2 41.4 155.9 46.2Q161.9 43.3 162.4 49.9Q168.9 51.6 165.0 57.0Z" fill="url(#hdFur)" stroke="#BFD6EE" stroke-width="2.2" stroke-linejoin="round"/><circle cx="150" cy="53" r="2.6" fill="#fff"/><path d="M74 54q8-4 17-2" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>'},
+    {id:'hgold', name:'黃金天使', rare:true,
+      back:'<g><path d="M66 100C58 74 36 58 17 61C6 63 3 73 10 79C2 84 3 96 14 98C9 106 15 116 27 113C26 123 37 129 46 123C50 131 64 130 68 120Z" fill="url(#hdFeather)" stroke="#F0AE3C" stroke-width="3" stroke-linejoin="round"/><g fill="none" stroke="#F6C35A" stroke-width="2.4" stroke-linecap="round"><path d="M11 79q14 0 26 10"/><path d="M15 98q12-2 22 4"/><path d="M28 113q8-4 17-2"/></g><path d="M17 69q13-4 27 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g><g transform="matrix(-1 0 0 1 200 0)"><path d="M66 100C58 74 36 58 17 61C6 63 3 73 10 79C2 84 3 96 14 98C9 106 15 116 27 113C26 123 37 129 46 123C50 131 64 130 68 120Z" fill="url(#hdFeather)" stroke="#F0AE3C" stroke-width="3" stroke-linejoin="round"/><g fill="none" stroke="#F6C35A" stroke-width="2.4" stroke-linecap="round"><path d="M11 79q14 0 26 10"/><path d="M15 98q12-2 22 4"/><path d="M28 113q8-4 17-2"/></g><path d="M17 69q13-4 27 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g><polygon points="30.0,31.0 32.1,35.9 37.0,38.0 32.1,40.1 30.0,45.0 27.9,40.1 23.0,38.0 27.9,35.9" fill="#FFD45C"/><polygon points="170.0,31.0 172.1,35.9 177.0,38.0 172.1,40.1 170.0,45.0 167.9,40.1 163.0,38.0 167.9,35.9" fill="#FFD45C"/><polygon points="20.0,135.0 21.5,138.5 25.0,140.0 21.5,141.5 20.0,145.0 18.5,141.5 15.0,140.0 18.5,138.5" fill="#FFF3C4"/><polygon points="180.0,135.0 181.5,138.5 185.0,140.0 181.5,141.5 180.0,145.0 178.5,141.5 175.0,140.0 178.5,138.5" fill="#FFF3C4"/>',
+      svg:'<ellipse cx="100" cy="17" rx="25" ry="8.5" fill="none" stroke="#F0AE3C" stroke-width="9"/><ellipse cx="100" cy="17" rx="25" ry="8.5" fill="none" stroke="url(#accGold)" stroke-width="5.5"/><path d="M80 14q8-5 18-5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity="0.95"/><polygon points="132.0,2.5 133.6,6.4 137.5,8.0 133.6,9.6 132.0,13.5 130.4,9.6 126.5,8.0 130.4,6.4" fill="#fff"/>'}
   ];
   const SHELL_SVG = '<svg viewBox="0 0 48 48"><path d="M16 39h16l3 6H13Z" fill="url(#shellFill)" stroke="#F99C87" stroke-width="2.4" stroke-linejoin="round"/><path d="M5 22C3 15 7 12 11 13C11 7 17 5 20 9C21 4 27 4 28 9C31 5 37 7 37 13C41 12 45 15 43 22C40 33 33 41 24 41S8 33 5 22Z" fill="url(#shellFill)" stroke="#F99C87" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 36V14M19 35L13 18M29 35l6-17M15 32L9 23M33 32l6-9" stroke="#FCAE98" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M11 19q2-6 8-7" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg>';
   // soft gradients for the sea creatures and stars, same painting style as the squid
@@ -2177,7 +2555,7 @@
   function loadGame(){
     let g=null;
     try{ g = JSON.parse(localStorage.getItem(GAME_KEY)||'null'); }catch(e){}
-    return Object.assign({spent:0, owned:[], equipped:null, scene:null, color:null, fx:null, coupons:[], claimed:[], rewards:DEFAULT_REWARDS.slice(), voice:true, sfx:true}, g||{});
+    return Object.assign({spent:0, owned:[], equipped:null, scene:null, color:null, fx:null, coupons:[], claimed:[], rewards:DEFAULT_REWARDS.slice(), voice:true, sfx:true, dex:{}, birthMonth:null}, g||{});
   }
   let game = loadGame();
   function saveGame(){
@@ -2214,11 +2592,21 @@
   }
   /* ---- money chest: every CHEST_SHELLS shells ever earned is worth CHEST_MONEY ---- */
   const CHEST_SHELLS = 1500, CHEST_MONEY = 1000, CHEST_DAY_MAX = 60;
+  // half an hour or more in one walk earns extra, on top of the daily cap: the chest is meant to cheer her on
+  const HALF_SEC = 900, HALF_SHELLS = 5, LONG_SEC = 1800, LONG_SHELLS = 15;
+  const halfShellsOf = s => (s.shellParts && s.shellParts.half) || 0;
+  const longShellsOf = s => (s.shellParts && s.shellParts.long) || 0;
+  const bonusFor = sec => (sec>=HALF_SEC ? HALF_SHELLS : 0) + (sec>=LONG_SEC ? LONG_SHELLS : 0);
+  const longTag = sec => bonusFor(sec) ? `<span class="long-tag">${SHELL_SVG}+${bonusFor(sec)}</span>` : '';
+  // what was earned but not yet announced on the walking screen
+  const lateBonus = s => (s.halfCheered ? 0 : halfShellsOf(s)) + (s.longCheered ? 0 : longShellsOf(s));
   // lifetime shells, not the spendable balance: buying a costume never pushes the chest away
   function chestTotal(list){
-    const days = {};
-    list.forEach(s=>{ const d=dayNum(s.startedAt); days[d]=(days[d]||0)+shellsOf(s); });
-    return Object.values(days).reduce((a,n)=>a+Math.min(CHEST_DAY_MAX, n), 0);
+    // the community day and half-hour bonuses are on top of the daily cap, so a long walk never swallows them
+    const days = {}, extra = {};
+    let long = 0;
+    list.forEach(s=>{ const d=dayNum(s.startedAt), c=communityShellsOf(s), l=halfShellsOf(s)+longShellsOf(s); days[d]=(days[d]||0)+shellsOf(s)-c-l; extra[d]=Math.max(extra[d]||0, c); long+=l; });
+    return Object.keys(days).reduce((a,d)=>a+Math.min(CHEST_DAY_MAX, days[d])+extra[d], long);
   }
   function chestInfo(list){
     const total = chestTotal(list), claimed = game.claimed.length;
@@ -2294,6 +2682,11 @@
     s.shellParts = {walk:Math.floor(s.durationSec/60), bonus: counted && s.completed ? 5 : 0, station: s.unlocked.length*10,
       chest: (midCount(kmAfter)-midCount(kmBefore))*MID_SHELLS};
     s.shells = s.shellParts.walk + s.shellParts.bonus + s.shellParts.station + s.shellParts.chest;
+    s.shellParts.community = isCommunityDay(s.startedAt) && s.durationSec>=CM_MIN_SEC && !communityDoneToday(before, s.startedAt, s.id) ? CM_SHELLS : 0;
+    s.shells += s.shellParts.community;
+    s.shellParts.half = s.durationSec>=HALF_SEC ? HALF_SHELLS : 0;
+    s.shellParts.long = s.durationSec>=LONG_SEC ? LONG_SHELLS : 0;
+    s.shells += s.shellParts.half + s.shellParts.long;
     s.chestOpened = Math.floor(chestTotal(before.concat([s]))/CHEST_SHELLS) > Math.floor(chestTotal(before)/CHEST_SHELLS);
     const had = earnedBadges(before);
     s.newBadges = earnedBadges(before.concat([s])).filter(id=>!had.includes(id));
@@ -2328,6 +2721,7 @@
     {id:'sunset', name:'晚霞漸層', price:300, halo:'rgba(240,150,220,.55)'},
     {id:'pearl', name:'珍珠白', price:400, halo:'rgba(235,240,255,.8)'},
     {id:'starry', name:'星空', price:600, halo:'rgba(170,140,255,.75)'},
+    {id:'rainbow', name:'彩虹', dex:true, halo:'rgba(255,228,250,.85)'},
   ];
   const EFFECTS = [{id:'bubble', name:'泡泡罩', price:250}, {id:'star', name:'星環', price:400}];
   const POSES = ['20','50','70','100'];
@@ -2340,12 +2734,16 @@
   const TINTS = {sakura:[338,.80,1], mint:[158,.92,.96], sky:[204,.95,.99], lav:[262,.82,.99], lemon:[43,1.05,1]};
   // star specks of the starry squid, in the 200x200 art: [x, y, radius]
   const SPECKS = [[75,171,1.1],[92,174,2.4],[125,168,.9],[78,161,1.1],[69,140,2.4],[95,58,1.1],[126,58,2.4],[65,171,.9],[105,172,2.4],[136,129,2.4],[138,167,2.4],[62,113,.9],[108,75,1.3],[131,131,1.3],[98,149,2.4],[118,109,2.4],[119,79,1.3],[122,61,1.3],[114,166,.9],[136,74,1.3],[81,51,.9],[56,108,.9],[97,58,.9],[143,126,.9],[93,170,1.3],[115,91,1.1],[49,99,.9],[121,157,.9],[70,124,1.3],[123,87,1.1],[88,100,1.3],[62,116,2.4],[103,153,2.4],[132,163,.9]];
+  // rainbow squid: where the cheeks sit in each pose (200x200 art), and its sparkles
+  const CHEEKS = {20:[[77,146],[123,146]], 50:[[77,145],[123,145]], 70:[[76,132],[124,132]], 100:[[76,132],[124,132]]};
+  const GLINTS = [[75,171,1.1],[92,174,2.4],[125,168,.9],[69,140,2.4],[95,58,1.1],[126,58,2.4],[136,129,2.4],[62,113,.9],[108,75,1.3],[131,131,1.3]];
+  const ramp = (t, stops) => { for(let i=1;i<stops.length;i++){ const [p0,h0]=stops[i-1], [p1,h1]=stops[i]; if(t<=p1) return h0+(h1-h0)*(t-p0)/(p1-p0); } return stops[stops.length-1][1]; };
   function hsvRgb(h, s, v){
     h = ((h%360)+360)%360/60;
     const c=v*s, x=c*(1-Math.abs(h%2-1)), m=v-c, i=Math.floor(h)%6;
     return [(i===0||i===5?c:i===1||i===4?x:0)+m, (i===1||i===2?c:i===0||i===3?x:0)+m, (i===3||i===4?c:i===2||i===5?x:0)+m];
   }
-  function recolor(img, color){
+  function recolor(img, color, pose){
     const p=img.data, W=img.width, k=200/W;
     const clamp = v => v<0 ? 0 : v>1 ? 1 : v;
     const mix = (a, b, t) => [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t];
@@ -2378,6 +2776,23 @@
           out=mix(out, [1,.97,.86], glow);
         });
         out=mix(out, [1,.95,.98], dark);
+      }else if(color==='rainbow'){
+        // the stretch from yellow to mint is long and pale, so there is no neon stripe
+        const t=clamp((Y*.86+X*.14-40)/126);
+        const hue=ramp(t, [[0,340],[.24,380],[.44,408],[.68,520],[.84,570],[1,630]]);
+        const sat=.6-.16*Math.max(0, 1-Math.abs(t-.56)/.14);
+        out=mix(hsvRgb(h-15+hue, clamp(s*sat+(s>.2?.06:0)), clamp(v*1.03)), [1,1,1], .06);
+        if(a>.9){
+          (CHEEKS[pose]||[]).forEach(([cx,cy])=>{ out=mix(out, [1,.6,.7], Math.exp(-(((X-cx)/7)**2+((Y-cy)/4.8)**2)*1.5)*.8*(1-dark)); });
+          if((pose==='70'||pose==='100') && ((X-100)/10.5)**2+((Y-131.5)/8)**2<1) out=[r,g,b]; // the open mouth keeps its colour
+          GLINTS.forEach(([x,y,rr])=>{
+            const dx=X-x, dy=Y-y; if(Math.abs(dx)>12 || Math.abs(dy)>12) return;
+            const glow = rr>2 ? Math.max(Math.exp(-(dx*dx+dy*dy)/3), Math.exp(-dx*dx/.6-dy*dy/26), Math.exp(-dy*dy/.6-dx*dx/26)) : Math.exp(-(dx*dx+dy*dy)/(2*rr*rr));
+            out=mix(out, [1,1,1], glow*(1-dark));
+          });
+          [[80,72,16,30,.55],[128,130,12,15,.35]].forEach(([cx,cy,rx,ry,w])=>{ out=mix(out, [1,1,1], Math.exp(-(((X-cx)/rx)**2+((Y-cy)/ry)**2)*1.6)*w*(1-dark)); });
+        }
+        out=mix(out, [.36,.22,.34], dark);
       }else return;
       p[i]=out[0]*255; p[i+1]=out[1]*255; p[i+2]=out[2]*255;
     }
@@ -2393,7 +2808,7 @@
         const cv=document.createElement('canvas'); cv.width=img.naturalWidth; cv.height=img.naturalHeight;
         const x=cv.getContext('2d'); x.drawImage(img, 0, 0);
         const data=x.getImageData(0, 0, cv.width, cv.height);
-        recolor(data, c); x.putImageData(data, 0, 0);
+        recolor(data, c, pose); x.putImageData(data, 0, 0);
         tinted[`${c}-${pose}`] = cv.toDataURL('image/png');
       }catch(e){ console.warn('recolor failed', e); return; }
     }
@@ -2590,7 +3005,7 @@
     });
     $('coinPill').insertAdjacentHTML('afterbegin', SHELL_SVG);
     // the gradients live once in a zero-size (not display:none, which Safari won't paint from) svg
-    document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${ACC_DEFS}${SCENE_DEFS}${STICKER_DEFS}${FX_DEFS}</defs></svg>`);
+    document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${ACC_DEFS}${SCENE_DEFS}${STICKER_DEFS}${FX_DEFS}${SEA_ART_DEFS}</defs></svg>`);
   }
   function setGameMode(on){
     document.body.classList.toggle('in-game', on);
@@ -2601,6 +3016,8 @@
   function startGame(){
     session.completed=false;
     lastShellMin=0; lastCountKey=''; goalCheered=false;
+    resetSeaLife();
+    renderPets();
     wearOnGameSquid();
     $('liveShells').textContent='0';
     $('freeFill').style.width='0%';
@@ -2664,7 +3081,8 @@
     // one shell for every full minute actually walked
     const now = isPaused && pauseStartedAt ? pauseStartedAt : Date.now();
     const mins = Math.max(0, Math.floor((now-session.startedAt-session.pausedTotal)/60000));
-    $('liveShells').textContent = mins;
+    seaTick(mins, sprint, counting);
+    $('liveShells').textContent = mins + (session.cmCheered ? CM_SHELLS : 0) + (session.halfCheered ? HALF_SHELLS : 0) + (session.longCheered ? LONG_SHELLS : 0);
     if(mins>lastShellMin){
       lastShellMin = mins;
       const p=$('shellPlus'); p.classList.remove('go'); void p.offsetWidth; p.classList.add('go');
@@ -2696,7 +3114,13 @@
     if(p.bonus) parts.push(`過關 ${p.bonus}`);
     if(p.station) parts.push(`新站 ${p.station}`);
     if(p.chest) parts.push(`小寶箱 ${p.chest}`);
+    if(p.community) parts.push(`社群日 ${p.community}`);
+    if(p.half) parts.push(`15 分加碼 ${p.half}`);
+    if(p.long) parts.push(`30 分加碼 ${p.long}`);
     let html = `<div class="row"><span>拿到貝殼</span><b>+${shellsOf(s)}<small>${parts.join('・')}</small></b></div>`;
+    html += metRow(s);
+    html += unlockRows(s);
+    if(p.half || p.long) html += `<div class="hl">走滿 ${p.long ? 30 : 15} 分鐘，多送 ${(p.half||0)+(p.long||0)} 個貝殼！</div>`;
     html += `<div class="row"><span>下一站</span><b>${m.next}，再 ${m.left.toFixed(1)} 公里</b></div><div class="mbar"><i style="width:${Math.round(m.pct*100)}%"></i></div>`;
     const c = chestInfo(list);
     html += c.ready ? `<div class="hl">${s.chestOpened?'寶箱開了！':'寶箱還沒領，'}首頁可以領 $${c.ready*CHEST_MONEY}</div>`
@@ -2706,6 +3130,7 @@
     (s.records||[]).forEach(t=>{ html += `<div class="hl">${t}</div>`; });
     $('resLines').innerHTML = html;
     prepareShareCard(s, m);
+    rainbowHello();
   }
 
   /* ---- score card picture to send to a friend ---- */
@@ -2800,9 +3225,10 @@
       + (open ? `<div class="chest-line"><b>寶箱開了！</b></div><div class="chest-line"><span><strong>$${c.ready*CHEST_MONEY}</strong> 可以領了</span></div></div><button type="button" id="claimBtn">領到了</button>`
         : `<div class="chest-line"><b>$${CHEST_MONEY} 寶箱</b><span>再 <strong>${c.left}</strong> 個貝殼</span></div><div class="mbar"><i style="width:${Math.round(c.pct*100)}%"></i></div></div>`)
       + `<i class="chest-arrow" aria-hidden="true"></i></div><div class="chest-more"><div class="chest-foot"><span>累積 ${c.total} 個</span><span>${c.claimed ? `已領 ${c.claimed} 次，共 $${c.claimed*CHEST_MONEY}` : '還沒領過'}</span></div>`
-      + `<div class="chest-note">每 ${CHEST_SHELLS} 個開一箱・一天最多算 ${CHEST_DAY_MAX} 個・買造型不扣進度</div></div>`;
+      + `<div class="chest-note">每 ${CHEST_SHELLS} 個開一箱・一天最多算 ${CHEST_DAY_MAX} 個（15、30 分鐘和社群日加送另計）・買造型不扣進度</div><button type="button" class="link-btn help-link" id="chestHelp">貝殼怎麼拿？</button></div>`;
   }
   async function onChestClick(e){
+    if(e.target.closest('#chestHelp')){ openShellHelp(); return; }
     // a tap anywhere but the claim button shows or hides the details
     if(!e.target.closest('#claimBtn')){ $('chestCard').classList.toggle('more'); return; }
     if(chestInfo(await loadAllSessions()).ready<1) return;
@@ -2872,7 +3298,11 @@
     $('houseShells').textContent = bal;
     $('houseStreak').textContent = st.current ? `連續出航 ${st.current} 次（休息 1～2 天不會斷）` : '今天走一走，開始新的連續紀錄';
     $('houseKm').textContent = `累積 ${km.toFixed(1)} 公里，目前在${m.name}`;
+    $('saleTag').hidden = !birthMonthNow();
     await renderShop(km);
+    renderLimited();
+    renderDex();
+    renderPets();
     $('rewardList').innerHTML = game.rewards.map(r=>`<div class="reward-row"><span class="nm">${escapeHtml(r.name)}<br><small>${Number(r.price)||0} 貝殼</small></span><button type="button" data-redeem="${escapeHtml(r.id)}" ${bal<r.price?'disabled':''}>兌換</button><button type="button" class="x" data-del="${escapeHtml(r.id)}" aria-label="刪除這個獎勵">✕</button></div>`).join('') || '<div class="empty-note">還沒有設定獎勵</div>';
     $('couponList').innerHTML = game.coupons.length ? '<h2 style="margin:4px 0 2px;">我的獎勵券</h2>' + game.coupons.map(c=>`<div class="reward-row"><span class="nm">${escapeHtml(c.name)}<br><small>${escapeHtml(c.date)} 兌換</small></span><button type="button" data-used="${escapeHtml(c.id)}">用掉了</button></div>`).join('') : '';
     renderMap(km);
@@ -2884,7 +3314,7 @@
   const KINDS = {scene:[SCENES,'bg-','scene'], color:[COLORS,'col-','color'], fx:[EFFECTS,'fx-','fx'], acc:[ACCESSORIES,'','equipped']};
   let shopTab = 'scene';
   const itemKey = (kind, a) => KINDS[kind][1] + a.id;
-  const ownsItem = (kind, a) => !a.price || game.owned.includes(itemKey(kind, a));
+  const ownsItem = (kind, a) => a.dex ? dexFull() : a.rare ? limitedFull() : !a.price || game.owned.includes(itemKey(kind, a));
   function wearingItem(kind, a){
     const on = game[KINDS[kind][2]];
     if(kind==='scene') return a.id===(sceneInfo() ? on : 'home');
@@ -2892,8 +3322,8 @@
     return a.id===on;
   }
   function shopItem(kind, a, km){
-    const own=ownsItem(kind, a), on=wearingItem(kind, a), locked = kind==='scene' && !own && km<a.km;
-    const label = on ? (kind==='scene' ? '使用中' : '穿著中') : own ? (kind==='scene' ? '點一下換過去' : '點一下穿上') : locked ? `游到 ${a.km} 公里解鎖` : `${a.price} 貝殼`;
+    const own=ownsItem(kind, a), on=wearingItem(kind, a), locked = (kind==='scene' && !own && km<a.km) || (!!a.dex && !own);
+    const label = on ? (kind==='scene' ? '使用中' : '穿著中') : own ? (kind==='scene' ? '點一下換過去' : '點一下穿上') : locked ? (a.dex ? `收齊圖鑑 ${dexGot()}/${SEA_LIFE.length}` : `游到 ${a.km} 公里解鎖`) : priceLabel(a);
     let pic;
     if(kind==='scene') pic = `<span class="thumb"${a.id==='home' ? '' : ` style="background-image:url(bg-${a.id}.jpg); background-position:${a.house}"`}></span>`;
     else if(kind==='color') pic = `<span class="tile"><span class="squid-pic"><img src="${squidSrc('50', a.id)}" alt=""></span></span>`;
@@ -2905,10 +3335,10 @@
     const tab=shopTab;
     if(tab==='color') for(const c of COLORS) await tintSquid(c.id, ['50']);
     if(tab!==shopTab) return; // another shelf was picked while this one was being painted
-    const forSale = Object.keys(KINDS).flatMap(kind=>KINDS[kind][0].filter(a=>a.price).map(a=>itemKey(kind, a)));
+    const forSale = Object.keys(KINDS).flatMap(kind=>KINDS[kind][0].filter(a=>a.price && !a.month).map(a=>itemKey(kind, a)));
     $('collectCount').textContent = `收集 ${forSale.filter(k=>game.owned.includes(k)).length}／${forSale.length}`;
     document.querySelectorAll('#shopTabs .seg-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
-    const list = tab==='scene' ? [HOME_SCENE].concat(SCENES) : KINDS[tab][0];
+    const list = tab==='scene' ? [HOME_SCENE].concat(SCENES) : KINDS[tab][0].filter(a=>!a.month && !a.rare);
     $('shopGrid').className = 'shop' + (tab==='scene' || tab==='fx' ? ' two' : '');
     $('shopGrid').innerHTML = list.map(a=>shopItem(tab, a, km)).join('');
   }
@@ -2929,15 +3359,16 @@
       else await use(a.id==='home' || a.id==='orig' ? null : a.id);
       return;
     }
+    if(a.dex){ alertInline(`圖鑑 ${SEA_LIFE.length} 隻收齊就能用（現在 ${dexGot()} 隻）`, 4000); return; }
     const list = await loadAllSessions();
     if(kind==='scene' && totalKm(list)<a.km){ alertInline(`要先游到 ${a.km} 公里（${a.name}那一站）才能買喔`, 4000); return; }
-    const bal = shellBalance(list);
-    if(bal<a.price){ alertInline(`貝殼不夠，還差 ${a.price-bal} 個`, 4000); return; }
+    const bal = shellBalance(list), cost = priceOf(a);
+    if(bal<cost){ alertInline(`貝殼不夠，還差 ${cost-bal} 個`, 4000); return; }
     // never take shells for a picture that is not there
     if(kind==='scene' && !(await loadScene(a.id))){ alertInline('這張風景圖讀不到，檢查網路，或圖片檔有沒有一起上傳', 6000); return; }
-    alertCenter(`用 ${a.price} 貝殼買「${a.name}」？`, '買下來', ()=>{
+    alertCenter(`用 ${cost} 貝殼買「${a.name}」？${cost<a.price ? '（生日月 8 折）' : ''}`, '買下來', ()=>{
       if(ownsItem(kind, a)) return;
-      game.owned.push(itemKey(kind, a)); game.spent+=a.price; sfx('unlock'); use(a.id);
+      game.owned.push(itemKey(kind, a)); game.spent+=cost; sfx('unlock'); use(a.id);
     });
   }
   async function onRewardClick(e){
@@ -2966,12 +3397,13 @@
     if(!g || typeof g!=='object') return;
     game.owned = [...new Set(game.owned.concat(Array.isArray(g.owned)?g.owned:[]))];
     game.spent = Math.max(game.spent||0, Number(g.spent)||0);
-    ['equipped','scene','color','fx'].forEach(k=>{ if(!game[k] && g[k]) game[k] = g[k]; });
+    ['equipped','scene','color','fx','pet'].forEach(k=>{ if(!game[k] && g[k]) game[k] = g[k]; });
     const ids = new Set(game.coupons.map(c=>c.id));
     (Array.isArray(g.coupons)?g.coupons:[]).forEach(c=>{ if(c && !ids.has(c.id)) game.coupons.push(c); });
     const paid = new Set(game.claimed.map(c=>c.id));
     (Array.isArray(g.claimed)?g.claimed:[]).forEach(c=>{ if(c && !paid.has(c.id)) game.claimed.push(c); });
     if(Array.isArray(g.rewards) && g.rewards.length) game.rewards = g.rewards;
+    mergeDex(g);
     saveGame();
   }
 
@@ -3306,9 +3738,9 @@
     const {r, menu} = pickedMenu();
     const meta = TYPE_META[menu.type];
     $('coachCard').innerHTML = `
-      <div class="coach-head"><h2>今天走這個</h2><button type="button" data-act="next">換一個</button></div>
+      <div class="coach-head"><h2>今天走這個</h2>${communityTag()}<button type="button" data-act="next">換一個</button></div>
       <div class="coach-main"><img src="${squidSrc('50')}" alt="">
-        <div><b>${menu.name}</b><small>${Math.round(menu.totalSec/60)} 分鐘・${r.wave ? menu.desc : meta.label}${menu.personalized ? '・已照你調整' : ''}</small><small>${r.why[0]}</small></div></div>
+        <div><b>${menu.name}${longTag(menu.totalSec)}</b><small>${Math.round(menu.totalSec/60)} 分鐘・${r.wave ? menu.desc : meta.label}${menu.personalized ? '・已照你調整' : ''}</small><small>${r.why[0]}</small></div></div>
       ${menuCurve(menu, null, draw===true, 46)}
       <button type="button" class="cta-start" data-act="go">開始</button>`;
   }
@@ -3337,7 +3769,7 @@
       <div class="program-item${sel?' selected':''}" data-act="pick">
         <div class="radio"></div>
         <div class="p-icon badge-color-blue">${ICON_INTERVAL}</div>
-        <div class="info" style="flex:1;"><div class="t">海浪菜單</div><div class="d">每次都不一樣・這次是 ${w.desc}</div></div>
+        <div class="info" style="flex:1;"><div class="t">海浪菜單${longTag(w.totalSec)}</div><div class="d">每次都不一樣・這次是 ${w.desc}</div></div>
         <span class="len">${fmtTime(w.totalSec)}</span>
       </div>
       ${sel ? `<div class="goal-config${how==='open'?' enter':''}">
@@ -3467,6 +3899,386 @@
     Object.entries(c.no||{}).forEach(([k,v])=>{ coach.no[k] = Math.max(coach.no[k]||0, v); });
     saveCoach();
   }
+
+  /* ---- 海洋圖鑑的生物：和花枝一樣的果凍畫法（柔和漸層、同色系細邊、白色反光） ---- */
+  const slGrad = (id, top, bottom) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient>`;
+  const SEA_ART_DEFS = slGrad('slTurtleSkin','#E3FAE1','#90DAA6') + slGrad('slTurtleShell','#B4EDC6','#4AB389')
+    + slGrad('slClown','#FFD492','#FF8544') + slGrad('slJelly','#FFE9F7','#D29FEE') + slGrad('slPuffer','#FFF5BC','#F8BE52')
+    + slGrad('slHorse','#DAFAF2','#5ECCBD') + slGrad('slDolphin','#D8EEFF','#66A8E9') + slGrad('slRay','#E6E1FF','#8E84DF')
+    + slGrad('slWhale','#C2DEFF','#4A82D6') + slGrad('slNarwhal','#FBF9FF','#C0B8EB') + slGrad('slAngel','#FBFEFF','#BCE0FB')
+    + slGrad('slAngelWing','#FFFFFF','#CBE7FF') + slGrad('slHeart','#FFB9A6','#FF6A79')
+    + '<radialGradient id="slGlow"><stop offset="0" stop-color="#FFC9BC" stop-opacity=".85"/><stop offset="1" stop-color="#FFC9BC" stop-opacity="0"/></radialGradient>'
+    + '<clipPath id="slClownClip"><path d="M12 50C14 35 28 27 45 28C60 29 70 39 72 50C70 61 60 71 45 72C28 73 14 65 12 50Z"/></clipPath>';
+
+  // small face parts shared by every creature
+  const slEye = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#55333A"/><circle cx="${x-r*0.32}" cy="${y-r*0.36}" r="${r*0.38}" fill="#fff"/><circle cx="${x+r*0.36}" cy="${y+r*0.34}" r="${r*0.17}" fill="#fff"/>`;
+  const slHappy = (x, y) => `<path d="M${x-3.6} ${y+1}q3.6 -4.6 7.2 0" fill="none" stroke="#7A4650" stroke-width="2.3" stroke-linecap="round"/>`;
+  const slCheek = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="4" ry="2.6" fill="#FF8F9C" opacity=".55"/>`;
+  const slSmile = (x, y) => `<path d="M${x} ${y}q2.8 3 5.6 0" fill="none" stroke="#7A4650" stroke-width="1.8" stroke-linecap="round"/>`;
+  const slGloss = d => `<path d="${d}" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".85"/>`;
+  const slPart = (d, fill, line, w=2) => `<path d="${d}" fill="${fill}" stroke="${line}" stroke-width="${w}" stroke-linejoin="round"/>`;
+
+  const SEA_ART = {
+    turtle: slPart('M72 62C82 66 90 73 94 80C86 82 76 78 68 68Z', 'url(#slTurtleSkin)', '#57B583')
+      + slPart('M42 60C38 69 32 76 24 79C23 72 27 64 34 58Z', '#A6E1BA', '#57B583')
+      + slPart('M84 57C89 57 93 59 94 62C91 63 87 63 84 61Z', 'url(#slTurtleSkin)', '#57B583', 1.6)
+      + '<ellipse cx="21" cy="51" rx="14" ry="13" fill="url(#slTurtleSkin)" stroke="#57B583" stroke-width="2"/>'
+      + slPart('M29 61C29 39 42 26 58 26S87 39 87 61C70 66 46 66 29 61Z', 'url(#slTurtleShell)', '#3A9A74', 2.2)
+      + '<ellipse cx="58" cy="42" rx="9.5" ry="8" fill="#DCF8E2" opacity=".75"/><ellipse cx="42" cy="51" rx="6" ry="5.5" fill="#DCF8E2" opacity=".6"/><ellipse cx="74" cy="51" rx="6.5" ry="5.5" fill="#DCF8E2" opacity=".6"/>'
+      + slPart('M29 61C46 67 70 67 87 61C85 68 73 71 58 71S33 68 29 61Z', '#FFF4DA', '#DFC089', 1.6)
+      + slPart('M47 66C45 76 37 84 26 86C25 78 31 70 40 65Z', 'url(#slTurtleSkin)', '#57B583')
+      + slGloss('M39 39C43 33 49 31 54 31')
+      + slEye(17, 49, 3.8) + slCheek(24, 56) + slSmile(10, 55),
+
+    clown: slPart('M68 40C76 30 88 27 91 32C87 43 87 57 92 68C89 73 77 71 68 60Z', 'url(#slClown)', '#E66A2F')
+      + slPart('M34 32C38 20 52 17 61 24L63 36Z', 'url(#slClown)', '#E66A2F')
+      + slPart('M42 68C44 79 55 82 63 76L60 65Z', 'url(#slClown)', '#E66A2F')
+      + '<path d="M12 50C14 35 28 27 45 28C60 29 70 39 72 50C70 61 60 71 45 72C28 73 14 65 12 50Z" fill="url(#slClown)"/>'
+      + '<g clip-path="url(#slClownClip)"><path d="M34 22C43 36 43 64 34 78L43 78C51 63 51 37 43 22Z" fill="#FFF9F2" stroke="#F4B18B" stroke-width="1.6"/><path d="M57 24C64 39 64 61 57 76L65 74C71 60 71 40 65 26Z" fill="#FFF9F2" stroke="#F4B18B" stroke-width="1.6"/></g>'
+      + '<path d="M12 50C14 35 28 27 45 28C60 29 70 39 72 50C70 61 60 71 45 72C28 73 14 65 12 50Z" fill="none" stroke="#E66A2F" stroke-width="2.2"/>'
+      + slPart('M43 54C49 50 57 52 59 59C53 64 45 62 43 54Z', '#FFBD7E', '#E66A2F', 1.6)
+      + slGloss('M19 42C21 37 25 34 30 33')
+      + slEye(24, 46, 4.2) + slCheek(28, 57) + slSmile(15.5, 55),
+
+    jelly: '<g fill="none" stroke="#C99BEC" stroke-width="3.6" stroke-linecap="round"><path d="M31 52c-6 8 6 13 0 22s3 11 1 17"/><path d="M69 52c6 8-6 13 0 22s-3 11-1 17"/></g>'
+      + '<g fill="none" stroke="#F2C3EC" stroke-width="5.6" stroke-linecap="round"><path d="M43 54c5 8-6 12 0 20s-1 9 1 13"/><path d="M57 54c-5 8 6 12 0 20s1 9-1 13"/></g>'
+      + slPart('M18 49C18 27 32 13 50 13S82 27 82 49C77 56 70 50 65 53C60 58 55 52 50 54C45 56 40 50 35 53C30 57 23 56 18 49Z', 'url(#slJelly)', '#B583DA', 2.2)
+      + '<ellipse cx="50" cy="31" rx="20" ry="12" fill="#fff" opacity=".3"/>'
+      + slGloss('M27 34C29 26 35 21 43 18')
+      + slHappy(39, 37) + slHappy(61, 37) + slCheek(32, 44) + slCheek(68, 44) + slSmile(47.2, 42),
+
+    puffer: '<g fill="url(#slPuffer)" stroke="#D99732" stroke-width="1.8">' + [[46,21],[62,25],[73,36],[70,70],[57,80],[41,82],[27,76],[18,64],[16,47],[21,33],[32,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.2"/>`).join('') + '</g>'
+      + slPart('M73 47C81 39 92 39 94 44C90 49 90 56 94 61C91 66 81 64 73 56Z', 'url(#slPuffer)', '#D99732')
+      + '<circle cx="46" cy="52" r="29.5" fill="url(#slPuffer)" stroke="#D99732" stroke-width="2.2"/>'
+      + '<path d="M19 62C27 74 36 79.5 46 79.5S66 74 74 62C66 67 56 70 46 70S27 68 19 62Z" fill="#FFF9E6" opacity=".92"/>'
+      + slPart('M62 54C69 50 76 53 77 60C70 64 64 61 62 54Z', '#FFE092', '#D99732', 1.6)
+      + slGloss('M25 40C28 33 34 29 41 28')
+      + slEye(31, 47, 4.8) + slEye(53, 47, 4.8) + slCheek(24, 57) + slCheek(60, 57)
+      + '<ellipse cx="42" cy="58" rx="3.2" ry="3.6" fill="#B4604E"/><ellipse cx="42" cy="59.4" rx="1.8" ry="1.4" fill="#FF9C94"/>',
+
+    seahorse: slPart('M62 46C73 40 82 46 79 55C76 63 68 65 62 60Z', '#E8FCF7', '#3FB2A4', 1.8)
+      + '<path d="M63 50q7 0 13 2M63 55q6 1 11 4" fill="none" stroke="#9FE3DA" stroke-width="1.6" stroke-linecap="round"/>'
+      + slPart('M44 34C41 42 45 47 48 52C52 60 50 66 46 72C41 80 43 90 53 92C62 94 69 89 68 81C67 74 60 73 56 76C52 79 53 84 57 84C59 84 60 83 60 82C61 85 58 87 55 86C50 85 49 80 53 76C61 70 67 64 67 52C67 42 63 35 57 30Z', 'url(#slHorse)', '#3FB2A4', 2.2)
+      + slPart('M40 27C33 28 25 32 20 37C18 42 23 46 28 44C33 41 38 41 43 39Z', 'url(#slHorse)', '#3FB2A4', 2.2)
+      + '<circle cx="52" cy="12" r="4" fill="url(#slHorse)" stroke="#3FB2A4" stroke-width="1.8"/><circle cx="61" cy="17" r="3.2" fill="url(#slHorse)" stroke="#3FB2A4" stroke-width="1.8"/>'
+      + '<circle cx="50" cy="27" r="14.5" fill="url(#slHorse)" stroke="#3FB2A4" stroke-width="2.2"/>'
+      + '<path d="M51 49q6 2.5 11-1M52 58q6 2.5 12-1M50 67q6 2.5 11-1" fill="none" stroke="#F0FFFC" stroke-width="2.6" stroke-linecap="round"/>'
+      + slGloss('M42 21C44 17 48 15 52 15')
+      + slEye(47, 26, 4) + slCheek(52, 34) + slSmile(22, 39.5),
+
+    dolphin: slPart('M50 32C52 20 60 13 69 13C64 19 63 26 67 35Z', 'url(#slDolphin)', '#4F90D2')
+      + slPart('M7 58C12 54 18 52 23 51C29 36 43 27 59 29C73 31 83 41 86 53C88 58 89 59 90 60C93 57 95 51 94 45C98 50 98 59 93 64C96 67 99 73 98 79C93 74 89 71 85 71C81 70 79 68 77 65C68 72 53 75 40 71C32 69 26 66 22 63C16 63 10 61 7 58Z', 'url(#slDolphin)', '#4F90D2', 2.2)
+      + '<path d="M23 62C33 68 46 72 59 70C68 69 73 67 77 64C70 74 55 77 43 74C34 72 27 68 23 62Z" fill="#F4FBFF"/>'
+      + slPart('M45 64C45 74 51 81 60 83C60 76 57 69 53 65Z', 'url(#slDolphin)', '#4F90D2')
+      + slGloss('M33 42C38 36 45 33 53 33')
+      + slEye(32, 49, 3.8) + slCheek(37, 57)
+      + '<path d="M9 58q11 3.5 20 -.5" fill="none" stroke="#3F6E9E" stroke-width="1.8" stroke-linecap="round"/>',
+
+    ray: '<path d="M62 66C72 74 84 77 96 71" fill="none" stroke="#8178D2" stroke-width="3.8" stroke-linecap="round"/>'
+      + slPart('M5 45C17 47 28 39 39 32C47 26 57 26 64 32C73 39 83 41 95 37C91 50 81 58 71 62C66 73 59 77 50 77C40 77 34 71 29 62C19 60 10 54 5 45Z', 'url(#slRay)', '#716AC4', 2.2)
+      + '<circle cx="76" cy="48" r="3.4" fill="#F0EDFF" opacity=".85"/><circle cx="22" cy="49" r="2.8" fill="#F0EDFF" opacity=".85"/><circle cx="68" cy="39" r="2.2" fill="#F0EDFF" opacity=".85"/>'
+      + slGloss('M33 39C39 33 45 31 52 31')
+      + slEye(40, 50, 4) + slEye(60, 50, 4) + slCheek(33, 58) + slCheek(67, 58) + slSmile(47.2, 57),
+
+    whale: '<g fill="#DDF3FF" stroke="#86C4EF" stroke-width="1.4" stroke-linejoin="round"><path d="M37 21C30 21 26 17 25 12C31 11 37 15 37 21Z"/><path d="M40 21C39 13 43 7 49 7C50 13 46 19 40 21Z"/><circle cx="38" cy="8" r="2.2"/></g>'
+      + slPart('M75 54C81 49 83 41 81 33C87 35 90 39 90 43C92 38 95 36 98 36C98 45 94 52 87 55L82 64Z', 'url(#slWhale)', '#3B6EBE')
+      + slPart('M7 57C7 38 25 26 46 26C66 26 79 38 83 54C84 59 83 63 79 65C71 75 59 81 44 81C23 81 7 72 7 57Z', 'url(#slWhale)', '#3B6EBE', 2.4)
+      + '<path d="M9 63C21 71 39 73 55 71C65 70 73 67 79 63C73 74 59 80 44 80C27 80 14 73 9 63Z" fill="#EDF6FF"/>'
+      + '<path d="M22 72q4 3 8 4M35 74q4 2.4 9 3M49 74q3.5 1.4 7 1.2" fill="none" stroke="#B4D2F4" stroke-width="1.6" stroke-linecap="round"/>'
+      + slPart('M45 61C48 70 56 75 64 72C61 65 55 61 49 59Z', 'url(#slWhale)', '#3B6EBE')
+      + slGloss('M17 45C21 37 29 32 39 31')
+      + slEye(24, 52, 4) + slCheek(31, 60) + slSmile(10, 58),
+
+    narwhal: slPart('M25 40C19 30 11 18 5 9C4 6 7 4.6 9 6.6C17 14 26 26 33 35Z', 'url(#accGold)', '#E7A244', 1.8)
+      + '<path d="M9 14l5-3.4M14.5 21.5l5.6-3.6M20 29l6-3.8" fill="none" stroke="#E7A244" stroke-width="1.4" stroke-linecap="round"/>'
+      + slPart('M77 56C83 51 85 44 83 36C89 38 92 42 92 45C94 41 97 39 99 39C99 48 95 55 88 58L84 66Z', 'url(#slNarwhal)', '#968DD0')
+      + slPart('M13 58C13 42 28 31 48 31C68 31 80 42 84 57C85 61 83 65 80 67C72 76 60 81 46 81C27 81 13 73 13 58Z', 'url(#slNarwhal)', '#968DD0', 2.2)
+      + '<path d="M15 64C27 72 43 74 58 72C68 71 74 68 80 65C74 75 61 80 46 80C31 80 20 74 15 64Z" fill="#fff" opacity=".9"/>'
+      + '<g fill="#B0A7E6" opacity=".6"><circle cx="62" cy="45" r="3.2"/><circle cx="71" cy="53" r="2.2"/><circle cx="54" cy="39" r="1.8"/></g>'
+      + slPart('M46 63C49 72 57 76 65 73C62 66 56 63 50 61Z', 'url(#slNarwhal)', '#968DD0')
+      + slGloss('M28 42C33 37 40 35 47 35')
+      + slHappy(29, 55) + slCheek(36, 62) + slSmile(18, 61),
+
+    angel: slPart('M40 44C29 35 15 39 14 49C16 58 31 58 41 52Z', 'url(#slAngelWing)', '#93C2EC', 1.8)
+      + slPart('M60 44C71 35 85 39 86 49C84 58 69 58 59 52Z', 'url(#slAngelWing)', '#93C2EC', 1.8)
+      + slPart('M42 17C37 10 38 6 42 6C46 7 47 12 47 15Z', 'url(#slAngel)', '#86BAE8', 1.8)
+      + slPart('M58 17C63 10 62 6 58 6C54 7 53 12 53 15Z', 'url(#slAngel)', '#86BAE8', 1.8)
+      + slPart('M50 12C60 12 67 20 67 29C67 35 64 38 62 42C67 50 66 62 61 73C57 81 53 90 50 94C47 90 43 81 39 73C34 62 33 50 38 42C36 38 33 35 33 29C33 20 40 12 50 12Z', 'url(#slAngel)', '#86BAE8', 2.2)
+      + '<circle cx="50" cy="58" r="15" fill="url(#slGlow)"/>'
+      + slPart('M50 67C46 62 40 59 41.5 53C43 48.5 48 49 50 53.5C52 49 57 48.5 58.5 53C60 59 54 62 50 67Z', 'url(#slHeart)', '#FF8089', 1.2)
+      + slGloss('M40 24C41 19 45 17 49 17')
+      + slEye(43, 29, 3.4) + slEye(57, 29, 3.4) + slCheek(37, 35) + slCheek(63, 35) + slSmile(47.2, 34)
+  };
+
+  // w = how often it turns up; community:true only swims by on community days
+  const SEA_LIFE = [
+    {id:'turtle', name:'海龜', w:10}, {id:'clown', name:'小丑魚', w:10}, {id:'jelly', name:'水母', w:10}, {id:'puffer', name:'河豚', w:10},
+    {id:'seahorse', name:'海馬', w:5}, {id:'dolphin', name:'海豚', w:5}, {id:'ray', name:'魟魚', w:5}, {id:'whale', name:'鯨魚', w:1.5},
+    {id:'narwhal', name:'一角鯨', w:6, community:true}, {id:'angel', name:'海天使', w:6, community:true}
+  ];
+  const seaSVG = id => `<svg viewBox="0 0 100 100" aria-hidden="true">${SEA_ART[id]||''}</svg>`;
+
+  /* ============ 社群日、生日月、海洋圖鑑 ============ */
+  // 社群日 = the 2nd and 4th Saturday of the month, worked out from the phone's date so every phone agrees.
+  // Sea creatures swim past on their own while walking: nothing to tap, and nothing here touches the treadmill.
+  const CM_SHELLS = 10, CM_MIN_SEC = 600, BDAY_OFF = 0.8;
+  const MEET_FIRST = 3, MEET_EVERY = 10, VISIT_MS = 11000; // walking minutes; how long one swim-by lasts
+  const isCommunityDay = t => { const d=new Date(t), week=Math.ceil(d.getDate()/7); return d.getDay()===6 && (week===2 || week===4); };
+  const communityDaysIn = (y,m) => Array.from({length:new Date(y,m+1,0).getDate()}, (_,i)=>i+1).filter(d=>isCommunityDay(new Date(y,m,d,12)));
+  const communityShellsOf = s => (s.shellParts && s.shellParts.community) || 0;
+  const communityDoneToday = (list, t, skipId) => list.some(x=>x.id!==skipId && dayNum(x.startedAt)===dayNum(t) && communityShellsOf(x)>0);
+  function communityTag(){
+    const now = Date.now();
+    if(!isCommunityDay(now)) return isCommunityDay(now+86400000) ? '<span class="cm-tag">明天社群日</span>' : '';
+    return `<span class="cm-tag">${communityDoneToday(allSessionsCache, now) ? '社群日 +10 拿到了' : '社群日 走滿 10 分 +10'}</span>`;
+  }
+
+  /* ---- birthday month: the shop only; the chest and the reward coupons are real money ---- */
+  const birthMonthNow = () => game.birthMonth === new Date().getMonth()+1;
+  const priceOf = a => a.price && birthMonthNow() ? Math.round(a.price*BDAY_OFF) : a.price;
+  const priceLabel = a => priceOf(a) < a.price ? `<s>${a.price}</s> ${priceOf(a)} 貝殼` : `${a.price} 貝殼`;
+  function askBirthMonth(month){
+    if(game.birthMonth || !(month>=1 && month<=12)) return;
+    alertCenter(`生日是 ${month} 月嗎？存了就不能改`, '就是這個月', ()=>{ game.birthMonth=month; saveGame(); refreshHome(); renderSquidView(); });
+  }
+  function birthdayHello(){
+    if(!birthMonthNow()) return;
+    const key = `${new Date().getFullYear()}-${game.birthMonth}`;
+    if(game.bdayHello===key) return;
+    game.bdayHello = key; saveGame();
+    alertInline('生日快樂！這個月花枝商店打 8 折', 7000);
+  }
+
+  /* ---- the sea creatures ---- */
+  let visitedAt = 0, dexOpen = '';
+  function pickCreature(isCm, metNow, rnd){
+    const dex = game.dex || {};
+    const around = SEA_LIFE.filter(c=>isCm || !c.community);
+    let pool = around.filter(c=>!metNow.includes(c.id));
+    if(!pool.length) pool = around;
+    // the first visitor on a community day is one of the special two while either is still missing
+    if(isCm && !metNow.length){ const special = pool.filter(c=>c.community && !dex[c.id]); if(special.length) pool = special; }
+    // creatures not in the book yet turn up twice as often, so it keeps filling
+    const weights = pool.map(c=>c.w * (dex[c.id] ? 1 : 2));
+    let r = (rnd==null ? Math.random() : rnd) * weights.reduce((a,b)=>a+b, 0);
+    for(let i=0;i<pool.length;i++){ r -= weights[i]; if(r<0) return pool[i]; }
+    return pool[pool.length-1];
+  }
+  function meet(){
+    session.met = session.met || [];
+    const c = pickCreature(isCommunityDay(session.startedAt), session.met);
+    game.dex = game.dex || {};
+    const had = game.dex[c.id];
+    game.dex[c.id] = {n:(had ? had.n : 0)+1, first:had ? had.first : Date.now()};
+    saveGame();
+    session.met.push(c.id);
+    if(!had) (session.metNew = session.metNew || []).push(c.id);
+    visitedAt = Date.now();
+    const v = $('visitor');
+    v.innerHTML = `<div class="visitor-art">${seaSVG(c.id)}</div><span class="visitor-name">${had ? '' : '<em>新</em>'}遇到${c.name}！</span>`;
+    v.classList.remove('go'); void v.offsetWidth; v.classList.add('go');
+    sfx(had ? 'shell' : 'unlock');
+    if(!had) speak(`遇到${c.name}了`);
+  }
+  // the shark is chasing, or will arrive before a swim-by could finish. Worked out from the clock:
+  // the current segment only changes once a second, a beat after the minute does
+  function sharkSoon(){
+    const p = session.program; if(!p || !p.segments) return false;
+    const t = (Date.now()-session.startedAt-session.pausedTotal)/1000;
+    let from = 0;
+    return p.segments.some(seg=>{ const start=from; from+=seg.duration; return /衝刺/.test(seg.label) && t<from && t+VISIT_MS/1000>start; });
+  }
+  // called from the game frame; a slip here must never stop the countdown or the screen
+  function seaTick(mins, sprint, counting){
+    try{
+      if(isPaused) return;
+      if(mins*60>=CM_MIN_SEC && !session.cmCheered && isCommunityDay(session.startedAt) && !communityDoneToday(allSessionsCache, session.startedAt, session.id)){
+        session.cmCheered = true; sfx('unlock'); alertInline('社群日達成！結束後多送 10 個貝殼', 5000);
+      }
+      // fifteen minutes and half an hour in one go. Half an hour is only mentioned when this walk can actually get there
+      const far = !(session.program && session.program.totalSec<LONG_SEC);
+      if(mins*60>=LONG_SEC && !session.longCheered){
+        session.longCheered = true; sfx('unlock'); alertInline(`走滿 30 分鐘！再多送 ${LONG_SHELLS} 個貝殼`, 6000); speak(`走滿三十分鐘了，再多送${LONG_SHELLS}個貝殼`);
+      }else if(mins*60>=HALF_SEC && !session.halfCheered){
+        session.halfCheered = true;
+        if(mins*60<LONG_SEC){ sfx('unlock'); alertInline(`走滿 15 分鐘！多送 ${HALF_SHELLS} 個貝殼${far ? `，走到 30 分再多 ${LONG_SHELLS} 個` : ''}`, 6000); speak(`走滿十五分鐘了，多送${HALF_SHELLS}個貝殼`); }
+      }else if(!counting && !session.longSoon && far && mins*60>=LONG_SEC-300 && mins*60<LONG_SEC){
+        session.longSoon = true; sfx('unlock'); alertInline(`再走 5 分鐘，多送 ${LONG_SHELLS} 個貝殼！`, 6000); speak(`再走五分鐘，多送${LONG_SHELLS}個貝殼`);
+      }
+      // not while the shark is chasing or a speed change is being counted down
+      if(sprint || counting || Date.now()-visitedAt < VISIT_MS || sharkSoon()) return;
+      const due = mins>=MEET_FIRST ? Math.floor((mins-MEET_FIRST)/MEET_EVERY)+1 : 0;
+      if((session.met||[]).length < due) meet();
+    }catch(e){ console.warn('sea life failed', e); }
+  }
+  function resetSeaLife(){
+    visitedAt = 0;
+    session.met = []; session.metNew = []; session.cmCheered = false; session.halfCheered = false; session.longSoon = false; session.longCheered = false;
+    const v = $('visitor'); v.classList.remove('go'); v.innerHTML = '';
+  }
+  function metRow(s){
+    if(!s.met || !s.met.length) return '';
+    const fresh = new Set(s.metNew||[]);
+    return `<div class="row met-row"><span>這次遇到</span><b>${s.met.map(id=>{
+      const c = SEA_LIFE.find(x=>x.id===id);
+      return c ? `<span class="met">${seaSVG(id)}<em>${fresh.has(id) ? '新 ' : ''}${c.name}</em></span>` : '';
+    }).join('')}</b></div>`;
+  }
+  const dexDate = t => { const d=new Date(t); return `${d.getMonth()+1}/${d.getDate()}`; };
+  function renderDex(){
+    const dex = game.dex || {};
+    $('dexCount').textContent = `${SEA_LIFE.filter(c=>dex[c.id]).length}／${SEA_LIFE.length}`;
+    $('dexGrid').innerHTML = SEA_LIFE.map(c=>{ const d=dex[c.id];
+      return `<button type="button" data-id="${c.id}" class="${d?'got':'unknown'}${dexOpen===c.id?' open':''}${game.pet===c.id?' with-me':''}">${seaSVG(c.id)}<small>${d ? c.name : c.community ? '社群日' : '？？？'}</small></button>`; }).join('');
+    const c = SEA_LIFE.find(x=>x.id===dexOpen), d = c && dex[c.id];
+    $('dexInfo').innerHTML = !c ? '' : d
+      ? `<div class="dex-big">${seaSVG(c.id)}</div><div><b>${c.name}</b><small>第一次遇到 ${dexDate(d.first)}・遇過 ${d.n} 次</small>${petControls(c, d)}</div>`
+      : `<div><b>還沒遇到</b><small>${c.community ? '只有社群日才會游過來' : '多走幾次就會遇到'}</small></div>`;
+  }
+  function onDexClick(e){
+    const b = e.target.closest('button[data-id]'); if(!b) return;
+    dexOpen = dexOpen===b.dataset.id ? '' : b.dataset.id;
+    renderDex();
+  }
+  // restoring a backup: keep every creature either side has met
+  function mergeDex(g){
+    game.dex = game.dex || {};
+    Object.entries(g.dex||{}).forEach(([k,v])=>{
+      if(!v) return;
+      const mine = game.dex[k];
+      game.dex[k] = mine ? {n:Math.max(mine.n||0, v.n||0), first:Math.min(mine.first||v.first, v.first||mine.first)} : {n:v.n||1, first:v.first||Date.now()};
+    });
+    if(!game.birthMonth && g.birthMonth) game.birthMonth = g.birthMonth;
+  }
+  $('dexGrid').addEventListener('click', onDexClick);
+
+  /* ============ v12: the community-day popup and 大字 ============ */
+  // once a day, on the home screen, and only while today's ten extra shells are still to be had
+  function communityHello(){
+    const now = Date.now();
+    if(!isCommunityDay(now) || (session && session.running) || !$('view-home').classList.contains('active')) return;
+    const key = todayStr();
+    if(game.cmHello===key || communityDoneToday(allSessionsCache, now) || $('cmPop')) return;
+    game.cmHello = key; saveGame();
+    const pop = document.createElement('div');
+    pop.className = 'cm-pop'; pop.id = 'cmPop';
+    pop.innerHTML = `<div class="cm-pop-card" role="dialog" aria-label="社群日"><div class="cm-pop-art">${seaSVG('narwhal')}${seaSVG('angel')}</div><h3>今天是社群日！</h3><p>走滿 10 分鐘，多送 <b>${CM_SHELLS} 個貝殼</b></p><small>一角鯨和海天使只有社群日會游過來</small><button type="button">好，走起來！</button></div>`;
+    pop.querySelector('button').addEventListener('click', ()=>pop.remove());
+    document.body.appendChild(pop);
+  }
+  // the page stays alive in the background for days; redraw when it comes back on a new one
+  document.addEventListener('visibilitychange', ()=>{
+    if(document.visibilityState!=='visible' || (session && session.running) || !$('view-home').classList.contains('active')) return;
+    if(todayStr()!==homeDay) refreshHome();
+  });
+
+  function applyBig(on){
+    document.documentElement.classList.toggle('big', on);
+    document.querySelectorAll('#bigToggle .seg-btn').forEach(b=>b.classList.toggle('active', (b.dataset.big==='1')===on));
+  }
+  $('bigToggle').addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    const on = b.dataset.big==='1';
+    saveSettings(Object.assign(loadSettings(), {big:on}));
+    applyBig(on);
+  });
+  applyBig(!!loadSettings().big);
+
+  /* ============ v13: 小跟班、收齊圖鑑的獎勵、貝殼規則 ============ */
+  const PET_MEETS = 3;
+  const dexGot = () => SEA_LIFE.filter(c=>(game.dex||{})[c.id]).length;
+  const dexFull = () => dexGot()===SEA_LIFE.length;
+  const petOK = id => !!SEA_ART[id] && (((game.dex||{})[id]||{}).n||0) >= PET_MEETS;
+
+  // the companion swims beside the squid, on the walking screen and in the house
+  function renderPets(){
+    const inner = petOK(game.pet) ? `<div class="pet-bob">${seaSVG(game.pet)}</div>` : '';
+    $('seaPet').innerHTML = inner;
+    $('housePet').innerHTML = inner;
+  }
+  // under a creature in the dex: take it along, let it go, or how many more meetings
+  function petControls(c, d){
+    if(game.pet===c.id) return '<small>正在跟花枝一起游</small><button type="button" class="pet-btn off" data-pet="">讓牠回海裡</button>';
+    if((d.n||0) >= PET_MEETS) return `<button type="button" class="pet-btn" data-pet="${c.id}">帶牠一起游</button>`;
+    return `<small>再遇到 ${PET_MEETS-(d.n||0)} 次，就能帶牠一起游</small>`;
+  }
+  $('dexInfo').addEventListener('click', e=>{
+    const b = e.target.closest('button[data-pet]'); if(!b) return;
+    game.pet = b.dataset.pet || null; saveGame(); sfx('unlock'); renderPets(); renderDex();
+  });
+  // lines on the result screen for what this walk unlocked
+  function unlockRows(s){
+    let html = '';
+    new Set(s.met||[]).forEach(id=>{
+      const d = (game.dex||{})[id], c = SEA_LIFE.find(x=>x.id===id), times = s.met.filter(x=>x===id).length;
+      if(c && d && d.n>=PET_MEETS && d.n-times<PET_MEETS) html += `<div class="hl">${c.name}可以當小跟班了！到「花枝」分頁的圖鑑點牠</div>`;
+    });
+    if(dexFull() && (s.metNew||[]).length) html += '<div class="hl">圖鑑收齊了！解鎖彩虹花枝</div>';
+    return html;
+  }
+  // once, when the last creature is in the book: hand over the rainbow squid
+  async function rainbowHello(){
+    if(!dexFull() || game.rainbowSeen || $('cmPop') || (session && session.running)) return;
+    await tintSquid('rainbow', ['70']);
+    if(game.rainbowSeen || $('cmPop')) return;
+    game.rainbowSeen = true; saveGame();
+    const pop = document.createElement('div');
+    pop.className = 'cm-pop'; pop.id = 'cmPop';
+    pop.innerHTML = `<div class="cm-pop-card" role="dialog" aria-label="圖鑑收齊"><div class="cm-pop-art"><img src="${squidSrc('70','rainbow')}" alt="彩虹花枝"></div><h3>圖鑑收齊了！</h3><p>送你限定的<b>彩虹花枝</b></p><small>之後也能在「花枝顏色」裡換</small><button type="button" data-act="wear">換上彩虹</button><button type="button" class="later">之後再說</button></div>`;
+    pop.addEventListener('click', e=>{
+      const b = e.target.closest('button'); if(!b) return;
+      pop.remove();
+      if(b.dataset.act!=='wear') return;
+      game.color = 'rainbow'; saveGame();
+      applyLook().then(()=>{
+        if($('wo-summary').style.display==='block') $('resSquid').innerHTML = dressedHTML('100');
+        if($('view-squid').classList.contains('active')) renderSquidView();
+      });
+    });
+    document.body.appendChild(pop);
+  }
+
+  /* ---- how shells are earned, on one card ---- */
+  function openShellHelp(){
+    if($('shellHelp')) return;
+    const row = (icon, name, sub, n) => `<li><i>${icon}</i><span>${name}${sub ? `<small>${sub}</small>` : ''}</span><b>+${n}</b></li>`;
+    const chest = `<svg viewBox="0 0 100 100">${CHEST_CLOSED}</svg>`;
+    const feat = (icon, name, sub) => `<li><i>${icon}</i><span>${name}<small>${sub}</small></span></li>`;
+    const box = document.createElement('div');
+    box.className = 'cm-pop'; box.id = 'shellHelp';
+    box.innerHTML = `<div class="help-card" role="dialog" aria-label="貝殼怎麼拿">`
+      + `<div class="seg-toggle help-tabs"><button type="button" class="seg-btn active" data-page="0">貝殼怎麼拿</button><button type="button" class="seg-btn" data-page="1">小功能</button></div>`
+      + `<section><h3>貝殼怎麼拿？</h3><ul>`
+      + row(SHELL_SVG, '走路每滿 1 分鐘', '暫停的時間不算', 1)
+      + row(starSVG(true), '過關', '走完菜單，或達到自己設的目標', 5)
+      + row('<svg viewBox="0 0 100 100"><rect x="40" y="3" width="20" height="15" rx="6" fill="#FFC2A8" stroke="#F79C7E" stroke-width="4"/><circle cx="50" cy="56" r="37" fill="#FFE9DC" stroke="#F79C7E" stroke-width="7"/><path d="M50 56V28A28 28 0 0 1 78 56Z" fill="#FFA184"/><circle cx="50" cy="56" r="5.5" fill="#C8603F"/><path d="M24 49a27 27 0 0 1 15-19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>', '一趟走滿 15 分鐘', '每一趟都算，不受一天上限', HALF_SHELLS)
+      + row('<svg viewBox="0 0 100 100"><rect x="40" y="3" width="20" height="15" rx="6" fill="#FFC2A8" stroke="#F79C7E" stroke-width="4"/><circle cx="50" cy="56" r="37" fill="#FFE9DC" stroke="#F79C7E" stroke-width="7"/><path d="M50 56V28A28 28 0 0 1 50 84Z" fill="#FFA184"/><circle cx="50" cy="56" r="5.5" fill="#C8603F"/><path d="M24 49a27 27 0 0 1 15-19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>', '同一趟走滿 30 分鐘', '上面的照拿，再多送', LONG_SHELLS)
+      + row(sticker('貝殼沙灘'), '地圖到了新的一站', '', 10)
+      + row(chest, '兩站中間的小寶箱', '有些路段每 5 公里一個', MID_SHELLS)
+      + row(seaSVG('narwhal'), '社群日走滿 10 分鐘', '每月第 2、4 個週六，一天一次', CM_SHELLS)
+      + `</ul><div class="help-money"><i>${chest}</i><div><b>存到 ${CHEST_SHELLS} 個，換 $${CHEST_MONEY}</b><small>一天最多算 ${CHEST_DAY_MAX} 個（15、30 分鐘和社群日加送另外算）・花掉的不會倒扣</small></div></div>`
+      + `<p>天天走 30 分鐘，大約一個月開一箱</p><small class="help-foot">貝殼也能在花枝商店和獎勵券花掉。<br>走路畫面飄過的貝殼只是裝飾。</small>`
+      + `</section><section class="help-more" hidden><h3>還有這些小功能</h3><ul>`
+      + feat('<svg viewBox="0 0 100 100"><g fill="url(#accPink)" stroke="#F5858C" stroke-width="4"><ellipse cx="33" cy="59" rx="15" ry="21" transform="rotate(-18 33 59)"/><circle cx="17" cy="31" r="6"/><circle cx="31" cy="25" r="6.5"/><circle cx="45" cy="30" r="5.5"/><ellipse cx="69" cy="68" rx="14" ry="20" transform="rotate(16 69 68)"/><circle cx="60" cy="37" r="5"/><circle cx="73" cy="35" r="6"/><circle cx="86" cy="43" r="5.5"/></g><path d="M25 52q2-7 8-10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/><path d="M63 60q3-7 9-8" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".9"/></svg>', '今天走這個', '首頁幫你挑菜單，走完回報感覺它會調')
+      + feat('<svg viewBox="0 0 100 100"><rect x="17" y="46" width="66" height="42" rx="10" fill="url(#accPink)" stroke="#F5858C" stroke-width="4"/><rect x="11" y="32" width="78" height="19" rx="8" fill="url(#accPink)" stroke="#F5858C" stroke-width="4"/><rect x="43" y="34" width="14" height="52" fill="url(#accGold)"/><path d="M50 32C43 12 20 13 25 25C29 33 42 33 50 32ZM50 32C57 12 80 13 75 25C71 33 58 33 50 32Z" fill="url(#accGold)" stroke="#F6B04E" stroke-width="4" stroke-linejoin="round"/><path d="M26 60v15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/><path d="M20 40h12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/></svg>', '本月限定', '花枝分頁用貝殼買，集滿 12 款送稀有款')
+      + feat(seaSVG('turtle'), '海洋圖鑑', '走路時會游過來，遇到 3 次可帶牠一起游')
+      + feat('<svg viewBox="0 0 100 100"><path d="M14 26h72q7 0 7 7v8a9 9 0 0 0 0 18v8q0 7-7 7H14q-7 0-7-7v-8a9 9 0 0 0 0-18v-8q0-7 7-7Z" fill="url(#accGold)" stroke="#F6B04E" stroke-width="4" stroke-linejoin="round"/><path d="M68 33v35" stroke="#E79A2E" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/><path d="M42 34l5 10 11 2-8 8 2 11-10-6-10 6 2-11-8-8 11-2Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M17 35h10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/></svg>', '獎勵券', '花枝分頁自己訂獎勵，用貝殼換')
+      + feat('<svg viewBox="0 0 100 100"><rect x="15" y="54" width="70" height="35" rx="11" fill="url(#accCream)" stroke="#FBAE96" stroke-width="4"/><path d="M15 63q0-12 12-12h46q12 0 12 12q-6 10-12 1q-6 9-11.5 0q-6 9-11.5 0q-6 9-11.5 0q-6 9-11.5 0q-6 9-12-1Z" fill="url(#accPink)" stroke="#F5858C" stroke-width="4" stroke-linejoin="round"/><rect x="44" y="30" width="12" height="21" rx="5" fill="url(#accSky)" stroke="#74ACDC" stroke-width="3.5"/><path d="M50 7q11 12 0 20q-11-8 0-20Z" fill="url(#accGold)" stroke="#F6B04E" stroke-width="3.5" stroke-linejoin="round"/><path d="M25 57h12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/><path d="M23 76h9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/></svg>', '生日月 8 折', '右上角齒輪設定生日月份，設了不能改')
+      + feat('<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="41" fill="url(#accSky)" stroke="#74ACDC" stroke-width="4"/><text x="51" y="66" text-anchor="middle" font-size="46" font-weight="800" fill="#fff" stroke="#5E9BD0" stroke-width="5" paint-order="stroke" font-family="Arial Rounded MT Bold,Arial,sans-serif">Aa</text><path d="M20 40q5-15 20-21" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/></svg>', '大字模式', '右上角齒輪 → 畫面大小 → 大字')
+      + feat('<svg viewBox="0 0 100 100"><circle cx="50" cy="82" r="9" fill="url(#accGold)" stroke="#F6B04E" stroke-width="4"/><circle cx="50" cy="14" r="7" fill="url(#accGold)" stroke="#F6B04E" stroke-width="4"/><path d="M50 18c-18 0-25 13-25 29c0 15-4 21-9 26q-3 6 4 6h60q7 0 4-6c-5-5-9-11-9-26c0-16-7-29-25-29Z" fill="url(#accGold)" stroke="#F6B04E" stroke-width="4" stroke-linejoin="round"/><path d="M35 49c0-11 5-18 12-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/><g fill="none" stroke="#F6B04E" stroke-width="5" stroke-linecap="round"><path d="M13 27q-7 9-6 20"/><path d="M87 27q7 9 6 20"/></g></svg>', '喚醒', '沒聲音時，按走路畫面右上角「喚醒」')
+      + feat('<svg viewBox="0 0 100 100"><rect x="14" y="11" width="56" height="74" rx="13" fill="#FFF8F4" stroke="#F5A48C" stroke-width="4" transform="rotate(-7 42 48)"/><rect x="23" y="22" width="38" height="31" rx="9" fill="url(#accSky)" transform="rotate(-7 42 48)"/><g stroke="#F5A48C" stroke-width="5" stroke-linecap="round" transform="rotate(-7 42 48)"><path d="M27 65h30"/><path d="M27 75h18"/></g><circle cx="73" cy="70" r="21" fill="url(#accPink)" stroke="#F5858C" stroke-width="4"/><path d="M63 70h18M74 62l8 8-8 8" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 31q4-6 11-7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/></svg>', '傳成績卡', '走完按「傳成績卡」，傳給家人看')
+      + `</ul><div class="help-tips"><b>小提醒</b>走路時別切到 LINE，倒數和調速會停。<br>換手機前：齒輪 →「備份／搬移記錄」。</div></section>`
+      + `<button type="button" class="help-ok">知道了</button></div>`;
+    box.addEventListener('click', e=>{
+      const tab = e.target.closest('button[data-page]');
+      if(!tab){ if(e.target===box || e.target.closest('.help-ok')) box.remove(); return; }
+      box.querySelectorAll('section').forEach((part,i)=>{ part.hidden = i!==+tab.dataset.page; });
+      box.querySelectorAll('.help-tabs .seg-btn').forEach(b=>b.classList.toggle('active', b===tab));
+      box.querySelector('.help-card').scrollTop = 0;
+    });
+    document.body.appendChild(box);
+  }
+  $('houseHelp').addEventListener('click', openShellHelp);
 
   /* ============ nav / view switching ============ */
   function switchView(name){
@@ -3615,6 +4427,74 @@
   $('spdDown').addEventListener('click', ()=>{ cancelRamp(); manualSpeed=Math.max(1.0,Math.round((manualSpeed-0.1)*10)/10); $('spdVal').textContent=manualSpeed.toFixed(1); logPress('s', -1, manualSpeed); sendControlChecked(buildSpeedCmd(manualSpeed), '速度調整'); });
   $('incUp').addEventListener('click', ()=>{ cancelRamp(); manualIncline=Math.min(15,manualIncline+1); $('incVal').textContent=manualIncline.toFixed(0); logPress('i', 1, manualIncline); sendControlChecked(buildInclineCmd(manualIncline), '坡度調整'); });
   $('incDown').addEventListener('click', ()=>{ cancelRamp(); manualIncline=Math.max(0,manualIncline-1); $('incVal').textContent=manualIncline.toFixed(0); logPress('i', -1, manualIncline); sendControlChecked(buildInclineCmd(manualIncline), '坡度調整'); });
+
+  /* ============ v15: one outfit a month, a book to collect them in ============ */
+  const limitedList = () => ACCESSORIES.filter(a=>a.month);
+  const limitedNow = d => ACCESSORIES.find(a=>a.month===(d||new Date()).getMonth()+1);
+  function limitedGot(){ return limitedList().filter(a=>game.owned.includes(a.id)).length; }
+  function limitedFull(){ return limitedGot()===12; }
+  const lastDayOf = d => new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+  async function wearLimited(id){ game.equipped = id; saveGame(); await applyLook(); await renderSquidView(); }
+
+  // this month's one is shown in full; the others stay a question mark until they are in the book
+  function renderLimited(){
+    const now = new Date(), a = limitedNow(now), last = lastDayOf(now), left = last-now.getDate()+1;
+    const own = game.owned.includes(a.id), on = game.equipped===a.id;
+    $('limLeft').textContent = left>1 ? `只剩 ${left} 天` : '今天最後一天';
+    $('limHero').innerHTML = `<span class="lim-stage"><span class="squid-pic">${squidHTML('50', a.id)}</span></span>`
+      + `<div class="lim-info"><b>${a.name}</b><small>${own ? '已經收進收藏冊' : `只賣到 ${a.month}/${last}，錯過要等明年`}</small>`
+      + `<button type="button" class="lim-btn${on?' off':''}" data-lim="${a.id}">${on ? '脫下來' : own ? '穿上' : `${priceLabel(a)}　買下`}</button>`
+      + `<span class="lim-next">下個月：<i>？</i> ${now.getMonth()===11 ? 1 : now.getMonth()+2}/1 揭曉</span></div>`;
+    const gold = ACCESSORIES.find(x=>x.rare), full = limitedFull();
+    $('limCount').textContent = `${limitedGot()}／12`;
+    $('limBook').innerHTML = limitedList().map(x=>{
+      const has = game.owned.includes(x.id);
+      return `<button type="button" class="lim-slot${has?' got':''}${x.id===a.id?' now':''}${game.equipped===x.id?' worn':''}" data-lim="${x.id}" aria-label="${has ? x.name : `${x.month} 月限定，還沒收到`}">`
+        + (has ? `<span class="squid-pic">${squidHTML('50', x.id)}</span>` : '<span class="mark">？</span>') + `<small>${x.month}月</small></button>`;
+    }).join('')
+      + `<button type="button" class="lim-gold${game.equipped===gold.id?' worn':''}" data-lim="${gold.id}">`
+      + (full ? `<span class="squid-pic">${squidHTML('50', gold.id)}</span><span><b>${gold.name}</b><small>${game.equipped===gold.id ? '穿著中，點一下脫下' : '點一下穿上'}</small></span>`
+              : '<span class="mark">？</span><span><b>集滿 12 款</b><small>送一款稀有造型</small></span>')
+      + '</button>';
+  }
+  async function onLimitedClick(e){
+    const b = e.target.closest('button[data-lim]'); if(!b) return;
+    const a = ACCESSORIES.find(x=>x.id===b.dataset.lim); if(!a) return;
+    if(ownsItem('acc', a)) return wearLimited(game.equipped===a.id ? null : a.id);
+    if(a.rare){ alertInline(`集滿 12 款就送（現在 ${limitedGot()} 款）`, 4000); return; }
+    if(a!==limitedNow()){ alertInline(`${a.month} 月才買得到喔`, 4000); return; }
+    const bal = shellBalance(await loadAllSessions()), cost = priceOf(a);
+    if(bal<cost){ alertInline(`貝殼不夠，還差 ${cost-bal} 個`, 4000); return; }
+    alertCenter(`用 ${cost} 貝殼買「${a.name}」？${cost<a.price ? '（生日月 8 折）' : ''}`, '買下來', ()=>{
+      if(game.owned.includes(a.id)) return;
+      game.owned.push(a.id); game.spent+=cost; sfx('unlock');
+      wearLimited(a.id).then(()=>{ if(limitedFull()) goldHello(); });
+    });
+  }
+  function limitedPop(label, id, title, line, note, goText, go){
+    const pop = document.createElement('div');
+    pop.className = 'cm-pop'; pop.id = 'cmPop';
+    pop.innerHTML = `<div class="cm-pop-card" role="dialog" aria-label="${label}"><div class="lim-popart"><span class="squid-pic">${squidHTML('50', id)}</span></div><h3>${title}</h3><p>${line}</p><small>${note}</small><button type="button" data-act="go">${goText}</button><button type="button" class="later">之後再說</button></div>`;
+    pop.addEventListener('click', e=>{ const b = e.target.closest('button'); if(!b) return; pop.remove(); if(b.dataset.act==='go') go(); });
+    document.body.appendChild(pop);
+  }
+  // once a month, on the home screen: say what is new, unless it is already in the book
+  async function limitedHello(){
+    const busy = () => (session && session.running) || !$('view-home').classList.contains('active') || $('cmPop');
+    if(busy()) return;
+    const now = new Date(), key = `${now.getFullYear()}-${now.getMonth()+1}`, a = limitedNow(now);
+    if(game.limHello===key || game.owned.includes(a.id)) return;
+    await tintSquid(game.color, ['50']);
+    if(busy() || game.limHello===key) return;
+    game.limHello = key; saveGame();
+    limitedPop('本月限定', a.id, `${a.month} 月限定登場！`, a.name, `只賣到 ${a.month}/${lastDayOf(now)}，錯過要等明年`, '去看看', ()=>switchView('squid'));
+  }
+  function goldHello(){
+    if($('cmPop')) return;
+    const gold = ACCESSORIES.find(x=>x.rare);
+    limitedPop('收藏冊集滿', gold.id, '12 款集滿了！', `送你稀有的${gold.name}`, '在限定收藏冊裡可以換', '馬上穿', ()=>wearLimited(gold.id));
+  }
+  $('limCard').addEventListener('click', onLimitedClick);
 
   /* ============ init ============ */
   (async function init(){
