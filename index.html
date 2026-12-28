@@ -133,6 +133,10 @@
     font-size:16px; font-weight:700; margin-top:4px; box-shadow:0 8px 20px rgba(255,138,61,.35);
   }
   .cta-start:active{opacity:.85;}
+  /* 選菜單或自由走時不用捲到底：開始鈕一直停在底部分頁上面 */
+  .start-dock{position:sticky; bottom:calc(76px + env(safe-area-inset-bottom, 0px)); z-index:15; margin:-4px -18px 0; padding:8px 18px; background:linear-gradient(180deg, rgba(246,241,233,0), var(--bg) 12px);}
+  html.big .start-dock{bottom:calc(86px + env(safe-area-inset-bottom, 0px));}
+  .start-dock::after{content:''; position:absolute; left:0; right:0; top:100%; height:calc(88px + env(safe-area-inset-bottom, 0px)); background:var(--bg); pointer-events:none;}
 
   .history-row{
     display:flex; justify-content:space-between; align-items:center;
@@ -492,7 +496,24 @@
   .house-stats .sub{font-size:12.5px; color:var(--text-dim);}
   .shop-head{display:flex; justify-content:space-between; align-items:baseline; gap:8px;}
   .shop-head small{font-size:12px; font-weight:700; color:#C2621F; white-space:nowrap;}
-  #shopTabs{margin-bottom:10px;}
+  #shopViews{margin-bottom:8px;}
+  .wd-chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .wd-chips button{padding:5px 12px; border-radius:99px; background:var(--surface-2); color:var(--text-dim); font-size:12px; font-weight:600;}
+  .wd-chips button.active{background:var(--accent); color:#2E1400;}
+  .wd-title{font-size:12px; font-weight:700; color:var(--text-dim); margin:12px 0 6px;}
+  .wd-empty{font-size:12.5px; color:var(--text-dim); text-align:center; margin:16px 0 4px;}
+  html.big .wd-chips button{font-size:14.5px; padding:8px 13px;}
+  html.big .wd-title, html.big .wd-empty{font-size:14.5px;}
+  .goal-after-label{font-size:12px; font-weight:700; color:var(--text-dim); margin:12px 0 6px;}
+  html.big .goal-after-label{font-size:14.5px;}
+  .goal-stop{position:absolute; left:50%; top:45%; transform:translate(-50%,-50%); width:min(280px,84%); z-index:9; background:rgba(255,255,255,.96); color:var(--text); border-radius:18px; padding:14px 16px 16px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.3);}
+  .goal-stop[hidden]{display:none;}
+  .goal-stop b{display:block; font-size:19px;}
+  .goal-stop span{display:block; font-size:14px; color:var(--text-dim); margin:4px 0 10px;}
+  .goal-stop button{width:100%; padding:12px; border-radius:12px; background:var(--accent); color:#2E1400; font-size:16px; font-weight:700;}
+  html.big .goal-stop b{font-size:22px;}
+  html.big .goal-stop span{font-size:16px;}
+  html.big .goal-stop button{font-size:19px; padding:15px;}
   .shop.two{grid-template-columns:1fr 1fr;}
   .shop .thumb{display:block; width:100%; aspect-ratio:4/3; border-radius:10px; background:linear-gradient(180deg,#BFEFF4,#59B8D6 40%,#1C6E99 80%,#0E466C); background-size:cover;}
   .shop button.locked .thumb{filter:grayscale(.85) brightness(.6);}
@@ -939,7 +960,7 @@
         </div>
         <div id="programList" style="margin-top:12px;"></div>
       </div>
-      <button class="cta-start" id="startWorkoutBtn">開始</button>
+      <div class="start-dock"><button class="cta-start" id="startWorkoutBtn">開始</button></div>
     </div>
 
     <!-- live session: 花枝游泳版 -->
@@ -981,6 +1002,7 @@
           <div class="track"><div class="fill" id="freeFill"></div></div>
         </div>
         <div class="count" id="countOverlay"><div><div class="n" id="countNum">4</div><p id="countText">要加速了！</p><small id="countSub"></small></div></div>
+        <div class="goal-stop" id="goalStop" hidden><b>目標達成！</b><span id="goalStopSub"></span><button type="button" id="goalKeep">繼續走</button></div>
       </div>
 
       <div class="game-panel">
@@ -1049,15 +1071,20 @@
       <div class="lim-book" id="limBook"></div>
     </div>
     <div class="card">
-      <div class="shop-head"><h2>花枝商店（點一下購買或換上）</h2><small id="collectCount"></small></div>
-      <div class="sale-tag" id="saleTag" hidden>生日月：花枝商店全部 8 折</div>
-      <div class="seg-toggle" id="shopTabs">
-        <button type="button" class="seg-btn active" data-tab="scene">風景</button>
-        <button type="button" class="seg-btn" data-tab="color">花枝顏色</button>
-        <button type="button" class="seg-btn" data-tab="fx">特效</button>
-        <button type="button" class="seg-btn" data-tab="acc">裝扮</button>
+      <div class="shop-head"><h2>花枝的衣櫥</h2><small id="collectCount"></small></div>
+      <div class="seg-toggle" id="shopViews">
+        <button type="button" class="seg-btn" data-view="closet">衣櫥</button>
+        <button type="button" class="seg-btn" data-view="shop">商店</button>
       </div>
-      <div class="shop" id="shopGrid"></div>
+      <div class="sale-tag" id="saleTag" hidden>生日月：花枝商店全部 8 折</div>
+      <div class="wd-chips" id="shopTabs">
+        <button type="button" data-tab="all">全部</button>
+        <button type="button" data-tab="acc">裝扮</button>
+        <button type="button" data-tab="color">顏色</button>
+        <button type="button" data-tab="fx">特效</button>
+        <button type="button" data-tab="scene">風景</button>
+      </div>
+      <div id="shopGrid"></div>
     </div>
     <div class="card" id="dexCard">
       <div class="shop-head"><h2>海洋圖鑑</h2><small id="dexCount"></small></div>
@@ -1155,7 +1182,7 @@
       <button class="btn-secondary" id="disconnectBtn" style="flex:1;">中斷藍牙連線</button>
       <button class="btn-primary" id="closeSettingsBtn" style="flex:1;">完成</button>
     </div>
-    <div style="text-align:center; color:var(--text-faint); font-size:11px; margin-top:16px;">版本 v16 · 花枝游泳版</div>
+    <div style="text-align:center; color:var(--text-faint); font-size:11px; margin-top:16px;">版本 v17 · 花枝游泳版</div>
   </div>
 </div>
 
@@ -1202,24 +1229,24 @@
   /* ============ Preset programs ============ */
   const PROGRAMS = [
     { id:'eatwalk10', name:'吃飽飯走走', desc:'10分鐘・飯後超和緩散步', group:'short', type:'gentle', segments:[
-      {label:'暖身', duration:40, speed:1.0, incline:0},
-      {label:'暖身加速', duration:40, speed:1.3, incline:1},
-      {label:'暖身加速', duration:40, speed:1.5, incline:1},
+      {label:'暖身', duration:40, speed:1.6, incline:0},
+      {label:'暖身加速', duration:40, speed:1.6, incline:1},
+      {label:'暖身加速', duration:40, speed:1.6, incline:1},
       {label:'穩定緩走', duration:360, speed:2.2, incline:2},
       {label:'緩和', duration:60, speed:1.6, incline:1},
       {label:'緩和收操', duration:60, speed:1.3, incline:1},
     ]},
     { id:'recover15', name:'緩走恢復', desc:'15分鐘・低速平地，累的時候用', group:'short', type:'gentle', segments:[
-      {label:'暖身', duration:90, speed:1.0, incline:0},
-      {label:'暖身加速', duration:90, speed:1.3, incline:0},
+      {label:'暖身', duration:90, speed:1.6, incline:0},
+      {label:'暖身加速', duration:90, speed:1.6, incline:0},
       {label:'暖身加速', duration:90, speed:2.4, incline:1},
       {label:'穩定緩走', duration:450, speed:2.8, incline:1},
       {label:'緩和', duration:90, speed:2.0, incline:1},
       {label:'緩和收操', duration:90, speed:1.3, incline:1},
     ]},
     { id:'quick20', name:'快速間歇', desc:'20分鐘・上班前/下班後短時間間歇', group:'short', type:'interval', segments:[
-      {label:'暖身', duration:60, speed:1.0, incline:0},
-      {label:'暖身加速', duration:60, speed:1.3, incline:0},
+      {label:'暖身', duration:60, speed:1.6, incline:0},
+      {label:'暖身加速', duration:60, speed:1.6, incline:0},
       {label:'暖身加速', duration:60, speed:2.4, incline:1},
       {label:'加速', duration:300, speed:4.5, incline:1.0},
       {label:'衝刺', duration:150, speed:5.3, incline:2},
@@ -1230,8 +1257,8 @@
       {label:'緩和收操', duration:60, speed:1.3, incline:1},
     ]},
     { id:'incline16', name:'短爬坡', desc:'16分鐘・快速衝一段坡度，最高衝到15%', group:'short', type:'incline', segments:[
-      {label:'暖身', duration:60, speed:1.0, incline:0},
-      {label:'暖身加速', duration:60, speed:1.5, incline:2},
+      {label:'暖身', duration:60, speed:1.6, incline:0},
+      {label:'暖身加速', duration:60, speed:1.6, incline:2},
       {label:'暖身加速', duration:60, speed:2.8, incline:4},
       {label:'爬坡 1', duration:240, speed:4.0, incline:8.0},
       {label:'平緩喘息', duration:120, speed:4.5, incline:3},
@@ -1240,10 +1267,10 @@
       {label:'緩和', duration:60, speed:2.0, incline:1},
       {label:'緩和收操', duration:60, speed:1.3, incline:1},
     ]},
-    { id:'hua30', name:'華の散步', desc:'30分鐘・從1.0km/h開始，非常緩和的長走', group:'hua', type:'gentle', segments:[
-      {label:'暖身', duration:180, speed:1.0, incline:0},
-      {label:'暖身加速', duration:180, speed:1.3, incline:0},
-      {label:'暖身加速', duration:180, speed:1.5, incline:1},
+    { id:'hua30', name:'華の散步', desc:'30分鐘・熱身1.6km/h，非常緩和的長走', group:'hua', type:'gentle', segments:[
+      {label:'暖身', duration:180, speed:1.6, incline:0},
+      {label:'暖身加速', duration:180, speed:1.6, incline:0},
+      {label:'暖身加速', duration:180, speed:1.6, incline:1},
       {label:'暖身加速', duration:180, speed:1.6, incline:1},
       {label:'暖身加速', duration:180, speed:1.8, incline:2},
       {label:'加速', duration:240, speed:1.9, incline:2},
@@ -1252,16 +1279,16 @@
       {label:'緩和', duration:60, speed:1.5, incline:1},
       {label:'緩和收操', duration:60, speed:1.3, incline:1},
     ]},
-    { id:'hua10', name:'華の散步（短版）', desc:'10分鐘・從1.0km/h開始的短時間版本', group:'hua', type:'gentle', segments:[
-      {label:'暖身', duration:150, speed:1.0, incline:0},
-      {label:'暖身加速', duration:150, speed:1.5, incline:1},
+    { id:'hua10', name:'華の散步（短版）', desc:'10分鐘・熱身1.6km/h的短時間版本', group:'hua', type:'gentle', segments:[
+      {label:'暖身', duration:150, speed:1.6, incline:0},
+      {label:'暖身加速', duration:150, speed:1.6, incline:1},
       {label:'穩定', duration:120, speed:2.0, incline:2},
       {label:'緩和', duration:90, speed:1.3, incline:1},
       {label:'緩和收操', duration:90, speed:1.3, incline:1},
     ]},
     { id:'fatburn30', name:'燃脂間歇', desc:'30分鐘・暖身+5組間歇+燃脂+緩和', group:'long', type:'interval', segments:[
-      {label:'暖身', duration:60, speed:1.0, incline:0},
-      {label:'暖身加速', duration:60, speed:1.3, incline:1},
+      {label:'暖身', duration:60, speed:1.6, incline:0},
+      {label:'暖身加速', duration:60, speed:1.6, incline:1},
       {label:'暖身加速', duration:60, speed:2.4, incline:1.0},
       {label:'間歇衝刺', duration:100, speed:5.3, incline:2.0},
       {label:'間歇恢復', duration:60, speed:3.3, incline:1.0},
@@ -1279,8 +1306,8 @@
       {label:'緩和收操', duration:100, speed:1.3, incline:1},
     ]},
     { id:'gentle35', name:'緩走長效', desc:'35分鐘・穩定速度，強度低但時間拉長', group:'long', type:'gentle', segments:[
-      {label:'暖身', duration:90, speed:1.0, incline:0},
-      {label:'暖身加速', duration:90, speed:1.5, incline:1},
+      {label:'暖身', duration:90, speed:1.6, incline:0},
+      {label:'暖身加速', duration:90, speed:1.6, incline:1},
       {label:'暖身加速', duration:90, speed:2.8, incline:2},
       {label:'穩定緩走', duration:1560, speed:3.2, incline:3},
       {label:'緩和', duration:90, speed:2.4, incline:2},
@@ -1288,8 +1315,8 @@
       {label:'緩和收操', duration:90, speed:1.3, incline:1},
     ]},
     { id:'incline40', name:'高爬坡耐力', desc:'40分鐘・坡度最高衝到15%，速度全程壓在4.0以內', group:'long', type:'incline', segments:[
-      {label:'暖身', duration:60, speed:1.0, incline:0},
-      {label:'暖身加速', duration:60, speed:1.4, incline:1},
+      {label:'暖身', duration:60, speed:1.6, incline:0},
+      {label:'暖身加速', duration:60, speed:1.6, incline:1},
       {label:'暖身加速', duration:60, speed:2.5, incline:1},
       {label:'暖身加速', duration:60, speed:3.5, incline:1.0},
       {label:'爬坡 1', duration:300, speed:4.0, incline:6.0},
@@ -1688,6 +1715,9 @@
     const gen = ++rampGen;
     const needSpeed = Math.abs(manualSpeed-seg.speed) >= 0.05;
     const needIncline = Math.round(manualIncline)!==Math.round(seg.incline);
+    // right after START the belt is still counting down, and a speed written now would be lost
+    const moving = lastLive.speed>=0.3 && Date.now()-(lastLive.speedAt||0)<2000;
+    if(needSpeed && segmentStartIdx===0 && !moving && !(await waitForBelt(gen))) return;
     if(needSpeed){
       if(!(await countdownBeeps('speed', gen))) return;
       rampStatus = {phase:'moving', axis:'speed'};
@@ -1885,7 +1915,7 @@
       const segLeft = seg.duration-segElapsed;
       let label;
       if(rampStatus && rampStatus.phase==='waiting'){
-        label = `${seg.label} · 等皮帶重新啟動…`;
+        label = `${seg.label} · ${(session.pauses||[]).length ? '等皮帶重新啟動' : '等皮帶啟動'}…`;
       }else if(rampStatus && rampStatus.axis==='speed'){
         label = rampStatus.phase==='countdown'
           ? `${seg.label} · ${rampStatus.secLeft}秒後調速至 ${seg.speed}km/h`
@@ -1927,12 +1957,21 @@
         </div>
         <div style="margin-top:10px;"><input type="number" id="freeGoalTargetInput" class="mono"></div>
         <div class="field-note" id="freeGoalNote"></div>
+        <div class="goal-after-label">到了目標之後</div>
+        <div class="seg-toggle" id="freeGoalAfterToggle">
+          <button type="button" data-val="say" class="seg-btn">只語音提醒</button>
+          <button type="button" data-val="stop" class="seg-btn">自動停下來</button>
+        </div>
+        <div class="field-note" id="freeGoalAfterNote"></div>
       </div>` : ''}
     `;
     $('freeWalkRow').addEventListener('click', ()=>{ selectedProgramId='free'; renderFreeWalkCard(); renderProgramList(); renderWaveCard(); });
     if(isSel){
       document.querySelectorAll('#freeGoalTypeToggle .seg-btn').forEach(b=>{
         b.addEventListener('click', ()=>{ freeGoal.type=b.dataset.val; syncFreeGoalUI(); });
+      });
+      document.querySelectorAll('#freeGoalAfterToggle .seg-btn').forEach(b=>{
+        b.addEventListener('click', ()=>{ saveSettings(Object.assign(loadSettings(), {goalStop:b.dataset.val==='stop'})); syncFreeGoalUI(); });
       });
       $('freeGoalTargetInput').value = freeGoal.target;
       $('freeGoalTargetInput').addEventListener('input', (e)=>{ freeGoal.target = parseFloat(e.target.value)||0; });
@@ -1942,7 +1981,12 @@
   function syncFreeGoalUI(){
     document.querySelectorAll('#freeGoalTypeToggle .seg-btn').forEach(b=> b.classList.toggle('active', b.dataset.val===freeGoal.type));
     const note = $('freeGoalNote');
-    if(freeGoal.type==='time'){ note.textContent = '目標：走幾分鐘（時間到不會自動結束，只顯示進度）'; }
+    freeGoal.after = loadSettings().goalStop ? 'stop' : 'say';
+    document.querySelectorAll('#freeGoalAfterToggle .seg-btn').forEach(b=> b.classList.toggle('active', b.dataset.val===freeGoal.after));
+    $('freeGoalAfterNote').textContent = freeGoal.after==='stop'
+      ? '到了先倒數 10 秒，放慢走 30 秒再停。要多走按「繼續走」。切去 LINE 就不會停。'
+      : '走一半、快到、到了都會講話提醒，走步機不會自己停。';
+    if(freeGoal.type==='time'){ note.textContent = '目標：走幾分鐘'; }
     else if(freeGoal.type==='distance'){ note.textContent = '目標：走幾公里'; }
     else { note.textContent = '目標：約幾步（機器有回報步數就用機器的，沒有才用距離估算）'; }
   }
@@ -2032,6 +2076,7 @@
   }
 
   function renderProgramList(){
+    updateStartLabel();
     const host = $('programList');
     host.innerHTML='';
     PROGRAMS.filter(p=>p.group===selectedGroup).forEach(p=>{
@@ -2046,6 +2091,12 @@
     });
   }
 
+  function updateStartLabel(){
+    const p = PROGRAMS.find(x=>x.id===selectedProgramId);
+    const name = selectedProgramId==='free' ? '自由走' : selectedProgramId==='wave' ? '海浪菜單' : p ? p.name : '';
+    $('startWorkoutBtn').textContent = name ? `開始・${name}` : '開始';
+  }
+
   function beginWorkout(){
     if(!isConnected){ alertCenter('請先連接走步機才能開始運動', '去連線', connect); return; }
     if(!selectedProgramId){ alertCenter('請先選一個菜單或自由走'); return; }
@@ -2058,7 +2109,7 @@
       date: todayStr(),
       program: prog.segments ? prog : null,
       programName: prog.name,
-      goal: isFree ? { ...freeGoal } : null,
+      goal: isFree ? { ...freeGoal, after: loadSettings().goalStop ? 'stop' : 'say' } : null,
       startedAt: Date.now(),
       pausedTotal: 0,
       running: true,
@@ -2097,11 +2148,11 @@
       $('freeBox').style.display='none';
       renderProfileChart(prog);
       const seg0=prog.segments[0];
-      manualSpeed = seg0.speed;
+      manualSpeed = 1.0; // the belt always starts at 1.0: the first segment's speed is ramped to once it moves
       manualIncline = seg0.incline;
       $('spdVal').textContent = manualSpeed.toFixed(1);
       $('incVal').textContent = manualIncline.toFixed(0);
-      sendControlChecked(buildSpeedCmd(seg0.speed), `${seg0.label}的速度`);
+      sendControlChecked(buildSpeedCmd(manualSpeed), '起始速度');
       sendControlChecked(buildInclineCmd(seg0.incline), `${seg0.label}的坡度`);
     }else{
       $('segmentBar').style.display='none';
@@ -2978,10 +3029,10 @@
       });
     }catch(e){}
   }
-  function speak(text){
+  function speak(text, queue){
     if(!game.voice || !('speechSynthesis' in window)) return;
     try{
-      speechSynthesis.cancel();
+      if(!queue) speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang='zh-TW'; u.rate=1.05;
       speechSynthesis.speak(u);
@@ -3016,6 +3067,7 @@
   function startGame(){
     session.completed=false;
     lastShellMin=0; lastCountKey=''; goalCheered=false;
+    autoStop=null; hideAutoStop();
     resetSeaLife();
     renderPets();
     wearOnGameSquid();
@@ -3091,8 +3143,57 @@
     if(session.goal){
       const pct = goalProgress();
       $('freeFill').style.width = Math.round(Math.min(1,Math.max(0,pct))*100)+'%';
-      if(pct>=1 && !goalCheered){ goalCheered=true; sfx('unlock'); speak('目標達成！'); alertInline('目標達成！想停就按「結束運動」', 6000); }
+      goalPrompts(pct);
     }
+  }
+
+  /* ---- 自由走的目標：走一半、快到、到了都講話；選了「自動停下來」就慢慢停 ---- */
+  const GOAL_NEAR = {time:1, distance:0.1, steps:200}; // 分鐘、公里、步
+  const GOAL_NEAR_TEXT = {time:'剩最後一分鐘', distance:'剩最後一百公尺', steps:'剩大約兩百步'};
+  function goalPrompts(pct){
+    const g = session.goal;
+    if(isPaused || !(g.target>0)) return;
+    const tell = (text, toast) => { sfx('unlock'); alertInline(toast || text, 6000); speak(text, true); };
+    if(pct>=1){
+      if(!goalCheered){
+        goalCheered=true; session.goalAt=Date.now();
+        if(g.after==='stop'){ sfx('unlock'); startAutoStop(); }
+        else tell('目標達成！想停就按結束運動', '目標達成！想停就按「結束運動」');
+      }else if(g.after!=='stop' && !session.goalAgain && Date.now()-session.goalAt>=60000){
+        session.goalAgain=true; tell('目標已經達成了，想停就按結束運動', '目標已經達成了，想停就按「結束運動」');
+      }
+      return;
+    }
+    const near = GOAL_NEAR[g.type], left = g.target*(1-pct);
+    if(g.target>near*2 && left<=near){
+      if(!session.goalNear){ session.goalNear=session.goalHalf=true; tell(GOAL_NEAR_TEXT[g.type]); }
+    }else if(pct>=0.5 && !session.goalHalf && g.target>near*4){ session.goalHalf=true; tell('走一半了'); }
+  }
+  // 到了目標：倒數 10 秒 → 慢慢降到 1.6 → 緩和 30 秒 → 停。按「繼續走」、暫停或任何速度鈕都會取消
+  const STOP_COUNT = 10, STOP_SPEED = 1.6, STOP_COOL = 30;
+  let autoStop = null;
+  function showAutoStop(text){ $('goalStop').hidden = false; $('goalStopSub').textContent = text; }
+  function hideAutoStop(){ $('goalStop').hidden = true; }
+  async function startAutoStop(){
+    const s = session, gen = ++rampGen, job = {back: manualSpeed};
+    rampStatus=null; autoStop = job;
+    const on = () => autoStop===job && session===s && s.running && !isPaused && rampGen===gen;
+    speak('目標達成！十秒後慢慢停下來，還想走就按繼續走', true);
+    for(let n=STOP_COUNT; n>=1 && on(); n--){ showAutoStop(`${n} 秒後慢慢停下來`); if(n<=4) beep(); await sleep(1000); }
+    if(on()){ showAutoStop('慢慢放慢中…'); await rampSpeedTo(Math.min(STOP_SPEED, manualSpeed), gen); }
+    for(let n=STOP_COOL; n>=1 && on(); n--){ showAutoStop(`緩和一下，${n} 秒後停`); if(n===10) speak('十秒後停下來', true); if(n<=4) beep(); await sleep(1000); }
+    if(on()){ autoStop=null; hideAutoStop(); finishSession(); return; }
+    if(autoStop===job){
+      autoStop=null; hideAutoStop();
+      if(session===s && s.running) alertInline('自動停取消了，想停就按「結束運動」', 5000);
+    }
+  }
+  function keepWalking(){
+    const job = autoStop; if(!job || !session || !session.running) return;
+    autoStop=null; hideAutoStop();
+    const gen = ++rampGen; rampStatus=null;
+    speak('好，繼續走');
+    if(manualSpeed < job.back) rampSpeedTo(job.back, gen);
   }
 
   /* ---- result screen ---- */
@@ -3312,7 +3413,9 @@
   }
   /* ---- the shop: four shelves, everything bought with shells and kept for good ---- */
   const KINDS = {scene:[SCENES,'bg-','scene'], color:[COLORS,'col-','color'], fx:[EFFECTS,'fx-','fx'], acc:[ACCESSORIES,'','equipped']};
-  let shopTab = 'scene';
+  let shopView = null, shopTab = 'all';
+  const CAT_TITLE = {acc:'裝扮', color:'花枝顏色', fx:'特效', scene:'風景'};
+  const itemsOf = kind => kind==='scene' ? [HOME_SCENE].concat(SCENES) : KINDS[kind][0];
   const itemKey = (kind, a) => KINDS[kind][1] + a.id;
   const ownsItem = (kind, a) => a.dex ? dexFull() : a.rare ? limitedFull() : !a.price || game.owned.includes(itemKey(kind, a));
   function wearingItem(kind, a){
@@ -3331,20 +3434,33 @@
     else pic = `<span class="squid-pic">${squidHTML('50', a.id)}</span>`;
     return `<button type="button" data-kind="${kind}" data-id="${a.id}" class="${on?'worn':''}${locked?' locked':''}">${pic}<b>${a.name}</b><span class="price">${label}</span></button>`;
   }
+  // 衣櫥＝已經有的（含收到的限定款），商店＝還沒有的；限定款還是只在「本月限定」那張卡買
   async function renderShop(km){
-    const tab=shopTab;
-    if(tab==='color') for(const c of COLORS) await tintSquid(c.id, ['50']);
-    if(tab!==shopTab) return; // another shelf was picked while this one was being painted
+    if(!shopView) shopView = Object.keys(KINDS).some(k=>itemsOf(k).some(a=>(a.price || a.dex || a.rare) && ownsItem(k, a))) ? 'closet' : 'shop';
+    const view=shopView, tab=shopTab, mine = view==='closet';
+    const kinds = tab==='all' ? ['acc','color','fx','scene'] : [tab];
+    if(kinds.includes('color')) for(const c of COLORS) await tintSquid(c.id, ['50']);
+    if(view!==shopView || tab!==shopTab) return; // something else was picked while the colours were being painted
     const forSale = Object.keys(KINDS).flatMap(kind=>KINDS[kind][0].filter(a=>a.price && !a.month).map(a=>itemKey(kind, a)));
     $('collectCount').textContent = `收集 ${forSale.filter(k=>game.owned.includes(k)).length}／${forSale.length}`;
-    document.querySelectorAll('#shopTabs .seg-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
-    const list = tab==='scene' ? [HOME_SCENE].concat(SCENES) : KINDS[tab][0].filter(a=>!a.month && !a.rare);
-    $('shopGrid').className = 'shop' + (tab==='scene' || tab==='fx' ? ' two' : '');
-    $('shopGrid').innerHTML = list.map(a=>shopItem(tab, a, km)).join('');
+    document.querySelectorAll('#shopViews .seg-btn').forEach(b=>b.classList.toggle('active', b.dataset.view===view));
+    document.querySelectorAll('#shopTabs button').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+    $('saleTag').hidden = mine || !birthMonthNow();
+    const grid = (title, kind, list) => list.length
+      ? `<div class="wd-title">${title}</div><div class="shop${kind==='scene'||kind==='fx' ? ' two' : ''}">${list.map(a=>shopItem(kind, a, km)).join('')}</div>` : '';
+    const html = kinds.map(kind=>{
+      const all = itemsOf(kind);
+      if(!mine) return grid(CAT_TITLE[kind], kind, all.filter(a=>!a.month && !a.rare && !ownsItem(kind, a)));
+      const own = all.filter(a=>ownsItem(kind, a));
+      const lim = own.filter(a=>a.month || a.rare);
+      return grid(CAT_TITLE[kind], kind, own.filter(a=>!a.month && !a.rare))
+        + grid(`限定款（收到 ${lim.filter(a=>a.month).length} 款）`, kind, lim);
+    }).join('');
+    $('shopGrid').innerHTML = html || `<p class="wd-empty">${mine ? '這一類還沒有東西，去「商店」看看' : '這一類全部收集到了！'}</p>`;
   }
   async function onShopTab(e){
-    const b=e.target.closest('button[data-tab]'); if(!b) return;
-    shopTab=b.dataset.tab;
+    const b=e.target.closest('button[data-tab], button[data-view]'); if(!b) return;
+    if(b.dataset.view) shopView=b.dataset.view; else shopTab=b.dataset.tab;
     await renderShop(totalKm(await loadAllSessions()));
   }
   async function onShopClick(e){
@@ -3369,6 +3485,7 @@
     alertCenter(`用 ${cost} 貝殼買「${a.name}」？${cost<a.price ? '（生日月 8 折）' : ''}`, '買下來', ()=>{
       if(ownsItem(kind, a)) return;
       game.owned.push(itemKey(kind, a)); game.spent+=cost; sfx('unlock'); use(a.id);
+      alertInline(`「${a.name}」放進衣櫥了，已經換上`, 4000);
     });
   }
   async function onRewardClick(e){
@@ -3602,9 +3719,10 @@
     const at = v => round1(Math.max(COACH_MIN_SPEED, Math.min(comfort.high, v)));
     const high = comfort.high, mid = at(high-0.9), low = at(high-1.6), start = at(high*0.55), hill = comfort.hill;
     const S = (label, duration, speed, incline) => ({label, duration, speed, incline});
+    const warm3 = Math.max(1.6, start); // 熱身最少 1.6
     const warm = minutes===10
-      ? [S('暖身',40,1.0,0), S('暖身加速',40,1.3,1), S('暖身加速',40,start,1)]
-      : [S('暖身',60,1.0,0), S('暖身加速',60,1.3,1), S('暖身加速',60,start,1)];
+      ? [S('暖身',40,1.6,0), S('暖身加速',40,1.6,1), S('暖身加速',40,warm3,1)]
+      : [S('暖身',60,1.6,0), S('暖身加速',60,1.6,1), S('暖身加速',60,warm3,1)];
     const cool = minutes===10 ? [S('緩和',60,low,1), S('緩和收操',60,1.3,1)]
       : minutes===20 ? [S('緩和',90,low,1), S('緩和',60,at(1.5),1), S('緩和收操',60,1.3,1)]
       : [S('緩和',100,low,1), S('緩和',80,at(1.5),1), S('緩和收操',60,1.3,1)];
@@ -4302,6 +4420,7 @@
   $('shareCardBtn').addEventListener('click', shareCard);
   $('shopGrid').addEventListener('click', onShopClick);
   $('shopTabs').addEventListener('click', onShopTab);
+  $('shopViews').addEventListener('click', onShopTab);
   $('chestCard').addEventListener('click', onChestClick);
   $('mapList').addEventListener('click', onMapClick);
   $('rewardList').addEventListener('click', onRewardClick);
@@ -4316,6 +4435,7 @@
   $('goWorkoutBtn').addEventListener('click', ()=>switchView('workout'));
   $('connectBtn').addEventListener('click', connect);
   $('startWorkoutBtn').addEventListener('click', beginWorkout);
+  $('goalKeep').addEventListener('click', keepWalking);
   $('pauseBtn').addEventListener('click', togglePause);
   // one stray tap while walking shouldn't end the workout, so ask first
   $('stopBtn').addEventListener('click', ()=>alertCenter('要結束這次運動嗎？', '結束', finishSession));
