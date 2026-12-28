@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>What's Runnnn 花枝浪</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -36,7 +36,8 @@
     --badge-red-bg:#FCE2E1; --badge-red:#E1524F;
     --badge-purple-bg:#ECE3FF; --badge-purple:#7C5CE0;
   }
-  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent; touch-action:pan-x pan-y;} /* 只能上下左右滑：點兩下、兩指都不放大 */
+  input, select, textarea{font-size:16px !important;} /* iPhone：欄位字小於 16px，一點就會自動放大畫面 */
   html,body{margin:0; padding:0; color:var(--text); overscroll-behavior-y:none;}
   body{
     font-family:'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
@@ -456,14 +457,6 @@
   .shop .squid-pic{width:64px; height:64px;}
   .shop button.worn{outline:2px solid var(--accent); background:var(--accent-dim);}
   .shop .price{font-size:11px; color:var(--text-dim);}
-  .reward-row{display:flex; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border); font-size:13.5px;}
-  .reward-row .nm{flex:1; min-width:0; word-break:break-word;}
-  .reward-row small{color:var(--text-dim); font-size:11.5px;}
-  .reward-row button{padding:8px 12px; border-radius:10px; font-size:12.5px; font-weight:700; background:var(--accent); color:#2E1400;}
-  .reward-row button:disabled{background:var(--surface-2); color:var(--text-faint);}
-  .reward-row button.x{background:none; color:var(--text-faint); padding:8px 4px;}
-  .reward-add{display:flex; gap:6px; margin-top:10px;}
-  .reward-add input{min-width:0; padding:9px 10px; border-radius:10px; border:1.5px solid var(--border); font-size:14px; font-family:inherit;}
   .medals{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;}
   .medal{background:var(--surface-2); border-radius:14px; padding:10px 8px; text-align:center;}
   .medal.on{background:var(--accent-dim);}
@@ -693,9 +686,6 @@
   html.big .mid span{font-size:12px;}
   html.big .shop button{font-size:14px;}
   html.big .shop .price{font-size:13px;}
-  html.big .reward-row{font-size:15.5px;}
-  html.big .reward-row small{font-size:13.5px;}
-  html.big .reward-row button{font-size:14.5px;}
   html.big .medal b{font-size:15px;}
   html.big .medal small{font-size:13px;}
   html.big .badge-card{font-size:13px;}
@@ -1092,16 +1082,6 @@
       <div class="dex-info" id="dexInfo"></div>
       <div class="field-note">走路時偶爾會游過來，不用按手機。一角鯨和海天使只在社群日出現。同一種遇到 3 次可以帶牠一起游，10 隻收齊送彩虹花枝。</div>
     </div>
-    <div class="card">
-      <h2>獎勵券</h2>
-      <div id="rewardList"></div>
-      <div class="reward-add">
-        <input id="rewardName" placeholder="新增獎勵，例如：看電影" style="flex:1;">
-        <input id="rewardPrice" type="number" inputmode="numeric" placeholder="貝殼" style="width:72px;">
-        <button type="button" class="btn-secondary" id="rewardAddBtn" style="padding:9px 14px;">新增</button>
-      </div>
-      <div id="couponList" style="margin-top:14px;"></div>
-    </div>
     <div class="card map-card"><h2>航海地圖（到站收貼紙，點一下看大圖）</h2><div class="sea-map" id="mapScroll"><div class="sea-inner" id="mapList"></div></div></div>
     <div class="card"><h2>成就徽章（銅 → 銀 → 金）</h2><div class="medals" id="medalGrid"></div><div class="badges" id="badgeGrid"></div></div>
   </section>
@@ -1182,7 +1162,7 @@
       <button class="btn-secondary" id="disconnectBtn" style="flex:1;">中斷藍牙連線</button>
       <button class="btn-primary" id="closeSettingsBtn" style="flex:1;">完成</button>
     </div>
-    <div style="text-align:center; color:var(--text-faint); font-size:11px; margin-top:16px;">版本 v17 · 花枝游泳版</div>
+    <div style="text-align:center; color:var(--text-faint); font-size:11px; margin-top:16px;">版本 v19 · 花枝游泳版</div>
   </div>
 </div>
 
@@ -3404,8 +3384,6 @@
     renderLimited();
     renderDex();
     renderPets();
-    $('rewardList').innerHTML = game.rewards.map(r=>`<div class="reward-row"><span class="nm">${escapeHtml(r.name)}<br><small>${Number(r.price)||0} 貝殼</small></span><button type="button" data-redeem="${escapeHtml(r.id)}" ${bal<r.price?'disabled':''}>兌換</button><button type="button" class="x" data-del="${escapeHtml(r.id)}" aria-label="刪除這個獎勵">✕</button></div>`).join('') || '<div class="empty-note">還沒有設定獎勵</div>';
-    $('couponList').innerHTML = game.coupons.length ? '<h2 style="margin:4px 0 2px;">我的獎勵券</h2>' + game.coupons.map(c=>`<div class="reward-row"><span class="nm">${escapeHtml(c.name)}<br><small>${escapeHtml(c.date)} 兌換</small></span><button type="button" data-used="${escapeHtml(c.id)}">用掉了</button></div>`).join('') : '';
     renderMap(km);
     const q = qualifying(list), got = new Set(earnedBadges(list));
     $('medalGrid').innerHTML = MEDALS.map(b=>medalHTML(b, q)).join('');
@@ -3487,27 +3465,6 @@
       game.owned.push(itemKey(kind, a)); game.spent+=cost; sfx('unlock'); use(a.id);
       alertInline(`「${a.name}」放進衣櫥了，已經換上`, 4000);
     });
-  }
-  async function onRewardClick(e){
-    const b=e.target.closest('button'); if(!b) return;
-    if(b.dataset.redeem){
-      const r=game.rewards.find(x=>x.id===b.dataset.redeem); if(!r) return;
-      if(shellBalance(await loadAllSessions())<r.price) return;
-      alertCenter(`用 ${r.price} 貝殼兌換「${r.name}」？`, '兌換', ()=>{ game.spent+=r.price; game.coupons.unshift({id:'c'+Date.now(), name:r.name, date:todayStr()}); saveGame(); sfx('unlock'); renderSquidView(); });
-    }else if(b.dataset.del){
-      const r=game.rewards.find(x=>x.id===b.dataset.del); if(!r) return;
-      alertCenter(`刪掉獎勵「${r.name}」？`, '刪掉', ()=>{ game.rewards=game.rewards.filter(x=>x.id!==r.id); saveGame(); renderSquidView(); });
-    }else if(b.dataset.used){
-      const c=game.coupons.find(x=>x.id===b.dataset.used); if(!c) return;
-      alertCenter(`「${c.name}」已經用掉了嗎？`, '用掉了', ()=>{ game.coupons=game.coupons.filter(x=>x.id!==c.id); saveGame(); renderSquidView(); });
-    }
-  }
-  function addReward(){
-    const name=$('rewardName').value.trim(), price=parseInt($('rewardPrice').value,10);
-    if(!name || !(price>0)){ alertInline('請填獎勵名稱和需要幾個貝殼', 4000); return; }
-    game.rewards.push({id:'r'+Date.now(), name, price}); saveGame();
-    $('rewardName').value=''; $('rewardPrice').value='';
-    renderSquidView();
   }
   // restoring a backup: keep whatever either side already owns
   function mergeGame(g){
@@ -4151,7 +4108,7 @@
     return `<span class="cm-tag">${communityDoneToday(allSessionsCache, now) ? '社群日 +10 拿到了' : '社群日 走滿 10 分 +10'}</span>`;
   }
 
-  /* ---- birthday month: the shop only; the chest and the reward coupons are real money ---- */
+  /* ---- birthday month: the shop only; the chest is real money ---- */
   const birthMonthNow = () => game.birthMonth === new Date().getMonth()+1;
   const priceOf = a => a.price && birthMonthNow() ? Math.round(a.price*BDAY_OFF) : a.price;
   const priceLabel = a => priceOf(a) < a.price ? `<s>${a.price}</s> ${priceOf(a)} 貝殼` : `${a.price} 貝殼`;
@@ -4375,12 +4332,11 @@
       + row(chest, '兩站中間的小寶箱', '有些路段每 5 公里一個', MID_SHELLS)
       + row(seaSVG('narwhal'), '社群日走滿 10 分鐘', '每月第 2、4 個週六，一天一次', CM_SHELLS)
       + `</ul><div class="help-money"><i>${chest}</i><div><b>存到 ${CHEST_SHELLS} 個，換 $${CHEST_MONEY}</b><small>一天最多算 ${CHEST_DAY_MAX} 個（15、30 分鐘和社群日加送另外算）・花掉的不會倒扣</small></div></div>`
-      + `<p>天天走 30 分鐘，大約一個月開一箱</p><small class="help-foot">貝殼也能在花枝商店和獎勵券花掉。<br>走路畫面飄過的貝殼只是裝飾。</small>`
+      + `<p>天天走 30 分鐘，大約一個月開一箱</p><small class="help-foot">貝殼也能在花枝商店花掉。<br>走路畫面飄過的貝殼只是裝飾。</small>`
       + `</section><section class="help-more" hidden><h3>還有這些小功能</h3><ul>`
       + feat('<svg viewBox="0 0 100 100"><g fill="url(#accPink)" stroke="#F5858C" stroke-width="4"><ellipse cx="33" cy="59" rx="15" ry="21" transform="rotate(-18 33 59)"/><circle cx="17" cy="31" r="6"/><circle cx="31" cy="25" r="6.5"/><circle cx="45" cy="30" r="5.5"/><ellipse cx="69" cy="68" rx="14" ry="20" transform="rotate(16 69 68)"/><circle cx="60" cy="37" r="5"/><circle cx="73" cy="35" r="6"/><circle cx="86" cy="43" r="5.5"/></g><path d="M25 52q2-7 8-10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/><path d="M63 60q3-7 9-8" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".9"/></svg>', '今天走這個', '首頁幫你挑菜單，走完回報感覺它會調')
       + feat('<svg viewBox="0 0 100 100"><rect x="17" y="46" width="66" height="42" rx="10" fill="url(#accPink)" stroke="#F5858C" stroke-width="4"/><rect x="11" y="32" width="78" height="19" rx="8" fill="url(#accPink)" stroke="#F5858C" stroke-width="4"/><rect x="43" y="34" width="14" height="52" fill="url(#accGold)"/><path d="M50 32C43 12 20 13 25 25C29 33 42 33 50 32ZM50 32C57 12 80 13 75 25C71 33 58 33 50 32Z" fill="url(#accGold)" stroke="#F6B04E" stroke-width="4" stroke-linejoin="round"/><path d="M26 60v15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/><path d="M20 40h12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/></svg>', '本月限定', '花枝分頁用貝殼買，集滿 12 款送稀有款')
       + feat(seaSVG('turtle'), '海洋圖鑑', '走路時會游過來，遇到 3 次可帶牠一起游')
-      + feat('<svg viewBox="0 0 100 100"><path d="M14 26h72q7 0 7 7v8a9 9 0 0 0 0 18v8q0 7-7 7H14q-7 0-7-7v-8a9 9 0 0 0 0-18v-8q0-7 7-7Z" fill="url(#accGold)" stroke="#F6B04E" stroke-width="4" stroke-linejoin="round"/><path d="M68 33v35" stroke="#E79A2E" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/><path d="M42 34l5 10 11 2-8 8 2 11-10-6-10 6 2-11-8-8 11-2Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M17 35h10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/></svg>', '獎勵券', '花枝分頁自己訂獎勵，用貝殼換')
       + feat('<svg viewBox="0 0 100 100"><rect x="15" y="54" width="70" height="35" rx="11" fill="url(#accCream)" stroke="#FBAE96" stroke-width="4"/><path d="M15 63q0-12 12-12h46q12 0 12 12q-6 10-12 1q-6 9-11.5 0q-6 9-11.5 0q-6 9-11.5 0q-6 9-11.5 0q-6 9-12-1Z" fill="url(#accPink)" stroke="#F5858C" stroke-width="4" stroke-linejoin="round"/><rect x="44" y="30" width="12" height="21" rx="5" fill="url(#accSky)" stroke="#74ACDC" stroke-width="3.5"/><path d="M50 7q11 12 0 20q-11-8 0-20Z" fill="url(#accGold)" stroke="#F6B04E" stroke-width="3.5" stroke-linejoin="round"/><path d="M25 57h12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/><path d="M23 76h9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/></svg>', '生日月 8 折', '右上角齒輪設定生日月份，設了不能改')
       + feat('<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="41" fill="url(#accSky)" stroke="#74ACDC" stroke-width="4"/><text x="51" y="66" text-anchor="middle" font-size="46" font-weight="800" fill="#fff" stroke="#5E9BD0" stroke-width="5" paint-order="stroke" font-family="Arial Rounded MT Bold,Arial,sans-serif">Aa</text><path d="M20 40q5-15 20-21" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/></svg>', '大字模式', '右上角齒輪 → 畫面大小 → 大字')
       + feat('<svg viewBox="0 0 100 100"><circle cx="50" cy="82" r="9" fill="url(#accGold)" stroke="#F6B04E" stroke-width="4"/><circle cx="50" cy="14" r="7" fill="url(#accGold)" stroke="#F6B04E" stroke-width="4"/><path d="M50 18c-18 0-25 13-25 29c0 15-4 21-9 26q-3 6 4 6h60q7 0 4-6c-5-5-9-11-9-26c0-16-7-29-25-29Z" fill="url(#accGold)" stroke="#F6B04E" stroke-width="4" stroke-linejoin="round"/><path d="M35 49c0-11 5-18 12-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/><g fill="none" stroke="#F6B04E" stroke-width="5" stroke-linecap="round"><path d="M13 27q-7 9-6 20"/><path d="M87 27q7 9 6 20"/></g></svg>', '喚醒', '沒聲音時，按走路畫面右上角「喚醒」')
@@ -4421,11 +4377,10 @@
   $('shopGrid').addEventListener('click', onShopClick);
   $('shopTabs').addEventListener('click', onShopTab);
   $('shopViews').addEventListener('click', onShopTab);
+  // iPhone 的網頁要另外擋兩指手勢，才不會放大
+  ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t, e=>e.preventDefault(), {passive:false}));
   $('chestCard').addEventListener('click', onChestClick);
   $('mapList').addEventListener('click', onMapClick);
-  $('rewardList').addEventListener('click', onRewardClick);
-  $('couponList').addEventListener('click', onRewardClick);
-  $('rewardAddBtn').addEventListener('click', addReward);
   $('wakeLiveBtn').addEventListener('click', async ()=>{
     await requestWakeLock();
     await hardResetAudioCtx();
